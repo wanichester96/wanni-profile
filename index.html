@@ -1,116 +1,319 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wanichester: a portfolio after dark</title>
-<meta name="claude:search" content="A gothic claymation and tarot portfolio. A yarn black cat watches your cursor, tarot cards introduce each section, and a spellbook previews web projects live.">
+<meta name="claude:search" content="A celestial claymation and tarot portfolio. A mini clay cat follows your cursor, tarot cards introduce each section, and a spellbook previews web projects live.">
 <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=IM+Fell+English&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: dark; --ink: #0b1530; --bone: #eadfc4; --gold: #d9b56f; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ink); color: var(--bone); font: 1.15rem/1.6 'IM Fell English', serif; overflow-x: hidden; }
+h1, h2, h3 { font-family: 'UnifrakturMaguntia', serif; font-weight: 400; line-height: 1.05; margin: 0 0 .3em; }
+h1 { font-size: clamp(3rem, 9vw, 7rem); }
+h2 { font-size: clamp(3rem, 7vw, 5.5rem); }
+h3 { font-size: 2.2rem; }
+a { color: var(--gold); }
 
-  <style>
-:root{color-scheme:dark;--ink:#080a14;--bone:#eadfc4;--gold:#c9a46a}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--ink);color:var(--bone);font:1.15rem/1.6 'IM Fell English',serif;overflow-x:hidden}
-h1,h2,h3{font-family:'UnifrakturMaguntia',serif;font-weight:400;line-height:1.05;margin:0 0 .3em}
-h1{font-size:clamp(3rem,9vw,7rem)}h2{font-size:clamp(3rem,7vw,5.5rem)}h3{font-size:2.2rem}
-a{color:var(--gold)}
-#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
-#load{position:fixed;inset:0;z-index:20;background:var(--ink);display:grid;place-items:center;transition:opacity .8s,transform .8s}
-#load svg{width:150vmax;height:150vmax;position:absolute;animation:spin 2.4s linear infinite}
-#load p{position:relative;font:2rem 'UnifrakturMaguntia';background:var(--ink);padding:.3em 1em;border-radius:50%}
-#load.done{opacity:0;transform:scale(1.6) rotate(25deg);pointer-events:none}
-@keyframes spin{to{transform:rotate(-360deg)}}
-#cat{position:fixed;left:0;top:0;width:854px;height:480px;z-index:5;pointer-events:none;transform-origin:0 0}
-#cat>div{position:absolute;inset:0;transform-origin:50% 90%}
-#cat.soft{-webkit-mask:radial-gradient(ellipse 44% 58% at 50% 52%,#000 68%,#0000 100%);mask:radial-gradient(ellipse 44% 58% at 50% 52%,#000 68%,#0000 100%)}
-#cat video{position:absolute;width:100%;height:100%;opacity:0;transition:opacity .35s}#cat video.on{opacity:1}
-header{height:100vh;display:flex;align-items:flex-end;justify-content:center;text-align:center;padding:0 1rem 4vh;position:relative;z-index:6}
-header h1{text-shadow:0 4px 24px #000;margin:0}
-section.c{min-height:110vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4vw;max-width:1100px;margin:auto;padding:4rem 6vw}
-section.c:nth-of-type(even) figure{order:2}
-figure{margin:0 auto;width:min(100%,290px);opacity:0;transform:translateX(-60vw) rotate(-40deg) scale(.6);transition:transform 1s cubic-bezier(.2,1.4,.4,1),opacity .6s}
-section.c:nth-of-type(even) figure{transform:translateX(60vw) rotate(40deg) scale(.6)}
-section.c.in figure{opacity:1;transform:none}
-figure div{animation:float 5s ease-in-out infinite;border:2px solid var(--gold);border-radius:14px;padding:8px;background:#141013;box-shadow:0 30px 60px #000}
-figure img{width:100%;display:block;border-radius:8px}figcaption{text-align:center;font:1.6rem 'UnifrakturMaguntia';color:var(--gold)}
-@keyframes float{50%{transform:translateY(-16px) rotate(2deg)}}
-ul{padding:0;list-style:none}li{padding:.15em 0}
-#try{padding:8vh 4vw 35vh;text-align:center}
-.book{max-width:1000px;margin:auto;position:relative;perspective:1800px;text-align:left}
-.pages{display:grid;grid-template-columns:1fr 1.7fr;background:#d9bf8c;color:#24170f;border:12px solid #2b1520;border-radius:8px 18px 18px 8px;box-shadow:0 14px 0 -4px #6b5534,0 40px 80px #000}
-.pages>div{padding:1.5rem;min-width:0}.pages>div:first-child{border-right:3px double #6b4a2a;box-shadow:inset -20px 0 25px -20px #321}
-.pages button{display:block;width:100%;text-align:left;font:inherit;background:none;color:inherit;border:0;border-bottom:1px solid #8a6a45;padding:.4em;cursor:pointer}
-.pages button[aria-pressed=true]{background:#2b1520;color:var(--bone)}.pages a{color:#4a1f30}
-iframe{width:100%;height:430px;border:1px solid #6b4a2a;background:#fff}
-.cover{position:absolute;inset:0;background:radial-gradient(#4a2337,#1c0c16);border:3px double var(--gold);border-radius:8px 18px 18px 8px;display:grid;place-content:center;text-align:center;color:var(--gold);transform-origin:left;transition:transform 1.6s,opacity .5s 1.1s;backface-visibility:hidden}
-.cover b{font:400 3.5rem 'UnifrakturMaguntia'}.open .cover{transform:rotateY(-120deg);opacity:0;pointer-events:none}
-footer{text-align:center;padding:2rem;border-top:1px solid #c9a46a55}
-@media(max-width:700px){section.c,.pages{grid-template-columns:1fr}section.c:nth-of-type(n) figure{order:0;width:210px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+/* Sky and falling snow */
+#bg, #snow { position: fixed; inset: 0; width: 100%; height: 100lvh; pointer-events: none; }
+#bg { z-index: -2; background: var(--ink) url("https://d8j0ntlcm91z4.cloudfront.net/user_3NhToTfLSsdV0wcH5ftIoeP9eqS/hf_20261222_234019_bb12b0f1-9c14-4b5d-bbed-e17a4cc9a301.png") center / cover no-repeat; }
+#snow { z-index: -1; }
+@media (orientation: portrait) { #bg { background-image: url("https://d8j0ntlcm91z4.cloudfront.net/user_3NhToTfLSsdV0wcH5ftIoeP9eqS/hf_20261222_234019_407cd5b2-30f6-48a0-a1b5-8357486caaef.png"); } }
+
+/* Loader */
+#load { position: fixed; inset: 0; z-index: 20; background: var(--ink); display: grid; place-items: center; font: 2rem 'UnifrakturMaguntia', serif; transition: opacity .8s; }
+#load.done { opacity: 0; pointer-events: none; }
+
+/* Big video cat (top of page only) */
+#cat { position: fixed; left: 50%; top: 45%; width: max(720px, 70vw); aspect-ratio: 16 / 9; transform: translate(-50%, -50%); pointer-events: none;
+  -webkit-mask: radial-gradient(ellipse 44% 58% at 50% 52%, #000 68%, #0000 100%); mask: radial-gradient(ellipse 44% 58% at 50% 52%, #000 68%, #0000 100%); }
+#cat video { position: absolute; width: 100%; height: 100%; opacity: 0; transition: opacity .35s; }
+#cat video.on { opacity: 1; }
+
+/* Mini clay cat follower */
+#pet { position: fixed; left: 0; top: 0; z-index: 10; width: 130px; height: 130px; pointer-events: none; opacity: 0; transition: opacity .4s; }
+#pet.show { opacity: 1; }
+#pet img { position: absolute; bottom: 0; width: 100%; height: 100%; object-fit: contain; transform-origin: 50% 100%; filter: drop-shadow(0 10px 8px #0009); }
+#pet .walk, #pet.moving .sit { visibility: hidden; }
+#pet.moving .walk { visibility: visible; animation: step .36s ease-in-out infinite; }
+#pet .sit { animation: breathe 3s ease-in-out infinite; }
+@keyframes step { 25% { translate: 0 -9px; rotate: -4deg; } 75% { translate: 0 -9px; rotate: 4deg; } }
+@keyframes breathe { 50% { scale: 1.03 .97; } }
+
+/* Sections */
+header { position: relative; height: 100vh; display: flex; align-items: flex-end; justify-content: center; text-align: center; padding: 0 1rem 4vh; text-shadow: 0 3px 16px #000; }
+header h1 { margin: 0; }
+section.card { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4vw; max-width: 1100px; margin: auto; padding: 4rem 6vw; }
+section.card:nth-of-type(even) figure { order: 2; }
+article { background: #0b1530d9; border: 1px solid #d9b56f66; border-radius: 14px; padding: 1.5rem 2rem; }
+ul { padding: 0; list-style: none; }
+
+/* Tarot cards */
+figure { margin: 0 auto; width: min(100%, 290px); opacity: 0; translate: -40px 40px; transition: opacity .7s, translate .7s; }
+section.card.in figure { opacity: 1; translate: 0; }
+.frame { border: 2px solid var(--gold); border-radius: 14px; padding: 8px; background: #141013; box-shadow: 0 30px 60px #000a; }
+.frame img { width: 100%; display: block; border-radius: 8px; }
+figcaption { text-align: center; font: 1.6rem 'UnifrakturMaguntia', serif; color: var(--gold); text-shadow: 0 2px 8px #000; }
+
+/* About card flips to profile photo */
+.flip { perspective: 1200px; cursor: pointer; }
+.flip .inner { position: relative; transform-style: preserve-3d; transition: transform .8s; }
+.flip.over .inner { transform: rotateY(180deg); }
+.flip .frame { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip .front img, .flip .back img { aspect-ratio: 2 / 3; object-fit: cover; }
+.flip .back { position: absolute; inset: 0; transform: rotateY(180deg); }
+
+/* Grimoire */
+#try { padding: 8vh 4vw 25vh; text-align: center; }
+#try > h2 { text-shadow: 0 3px 16px #000; }
+.book { max-width: 1000px; margin: auto; position: relative; perspective: 1800px; text-align: left; }
+.pages { display: grid; grid-template-columns: 1fr 1.7fr; background: #d9bf8c; color: #24170f; border: 12px solid #2b1520; border-radius: 8px 18px 18px 8px; box-shadow: 0 40px 80px #000a; }
+.pages > div { padding: 1.5rem; min-width: 0; }
+.pages > div:first-child { border-right: 3px double #6b4a2a; }
+.pages button { display: block; width: 100%; text-align: left; font: inherit; background: none; color: inherit; border: 0; border-bottom: 1px solid #8a6a45; padding: .4em; cursor: pointer; }
+.pages button[aria-pressed="true"] { background: #2b1520; color: var(--bone); }
+.pages a { color: #4a1f30; }
+iframe { width: 100%; height: 430px; border: 1px solid #6b4a2a; background: #fff; }
+.cover { position: absolute; inset: 0; background: radial-gradient(#4a2337, #1c0c16); border: 3px double var(--gold); border-radius: 8px 18px 18px 8px; display: grid; place-content: center; text-align: center; color: var(--gold); transform-origin: left; backface-visibility: hidden; transition: transform 1.6s, opacity .5s 1.1s; }
+.cover b { font: 400 3.5rem 'UnifrakturMaguntia', serif; }
+.open .cover { transform: rotateY(-120deg); opacity: 0; pointer-events: none; }
+footer { text-align: center; padding: 2rem; background: #0b1530e6; }
+
+@media (max-width: 700px) {
+  section.card, .pages { grid-template-columns: 1fr; }
+  section.card:nth-of-type(n) figure { order: 0; width: 230px; }
+  #pet { width: 88px; height: 88px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto; }
+}
 </style>
 </head>
-  
-  <body>
+<body>
+<div id="bg"></div>
+<canvas id="snow"></canvas>
+<div id="load" role="status">Summoning…</div>
 
-    <canvas id="sky"></canvas>
-    <div id="load" role="status"><svg viewBox="-100 -100 200 200" fill="none"><path id="sp" stroke="#c9a46a" stroke-width="1.6"/><path id="sp2" stroke="#4b3a6b" stroke-width="5" transform="rotate(180)"/></svg><p>Summoning…</p></div>
-    <div id="cat" role="img" aria-label="A black clay and yarn cat with amber eyes, watching your cursor"><div><video id="vi" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NhToTfLSsdV0wcH5ftIoeP9eqS/bfae1427-27e9-4943-8f76-1a05010c6454.mp4" muted playsinline preload="auto" ></video><video id="vd" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NhToTfLSsdV0wcH5ftIoeP9eqS/17dd6631-1066-4d59-93c2-9a9090b2971d.mp4" muted playsinline preload="auto" loop></video><video id="vl" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NhToTfLSsdV0wcH5ftIoeP9eqS/5a41a946-2b1d-45dc-817f-a12c830d6bf4.mp4" muted playsinline preload="auto" ></video></div></div>
-    <header><div><h1>Wanichester</h1>Scroll, the cat is coming with you.</div>
-</header>
-    
+<div id="cat" role="img" aria-label="A black clay and yarn cat with amber eyes">
+  <video id="intro" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NhToTfLSsdV0wcH5ftIoeP9eqS/bfae1427-27e9-4943-8f76-1a05010c6454.mp4" muted playsinline preload="auto"></video>
+  <video id="idle" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NhToTfLSsdV0wcH5ftIoeP9eqS/17dd6631-1066-4d59-93c2-9a9090b2971d.mp4" muted playsinline preload="auto" loop></video>
+  <video id="look" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NhToTfLSsdV0wcH5ftIoeP9eqS/5a41a946-2b1d-45dc-817f-a12c830d6bf4.mp4" muted playsinline preload="auto"></video>
+</div>
+
+<div id="pet" aria-hidden="true">
+  <img class="sit" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NhToTfLSsdV0wcH5ftIoeP9eqS/8e734130-d78c-4335-9c85-bdc59c886357.png" alt="">
+  <img class="walk" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NhToTfLSsdV0wcH5ftIoeP9eqS/57c35225-5ff3-413b-a389-6b20bf70aefb.png" alt="">
+</div>
+
+<header><div><h1>Wanichester</h1>Scroll, the cat is coming with you.</div></header>
+
 <main>
-<section class="c" id="about"><figure><div><img src="magicians.webp" alt="The Magician tarot card"></div><figcaption>The Magicians</figcaption></figure><article><h2>About Me</h2><p>I’m Wanni, a cognitive science graduate who loves turning odd ideas into websites. I’m happiest making little worlds you can click, explore and get a bit lost in.</p></article></section>
-<section class="c" id="works"><figure><div><img src="wheel.webp" alt="Wheel of Fortune tarot card"></div><figcaption>Wheel of Fortune</figcaption></figure><article><h2>Recent Works</h2><ul id="w1"></ul></article></section>
-<section class="c" id="contact"><figure><div><img src="hermit.webp" alt="The Hermit tarot card"></div><figcaption>The Hermit</figcaption></figure><article><h2>Contacts</h2><p>Have an idea for something strange? I’d love to hear it.</p><p><a href="mailto:syafawanniazmi@gmail.com">syafawanniazmi@gmail.com</a><br><a href="tel:+601123112125">+60 11 2311 2125</a></p></article></section>
-<section class="c" id="other"><figure><div><img src="fool.webp" alt="The Fool tarot card"></div><figcaption>The Fool</figcaption></figure><article><h2>Other Works</h2><ul id="w2"></ul><p><a href="https://www.tiktok.com/@simplylovelystore" target="_blank" rel="noreferrer">TikTok affiliate videos</a><br><a href="https://www.instagram.com/tv/CV-ZJN4jHlY/" target="_blank" rel="noreferrer">Instagram edits</a></p></article></section>
-<section id="try"><h2>Try Me</h2><div class="book" id="book"><div class="pages"><div id="idx"></div><div><h3 id="name"></h3><p><a id="ext" target="_blank" rel="noreferrer">Open in a new tab</a></p><iframe id="live" title="Live project preview" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe></div></div><div class="cover" aria-hidden="true"><b>The Grimoire</b>✦ ☾ ✦</div></div></section>
+  <section class="card">
+    <figure class="flip" id="flip" tabindex="0" aria-label="The Magician card. Turns over to show Wanni’s photo.">
+      <div class="inner">
+        <div class="frame front"><img src="magicians.webp" alt="The Magician tarot card"></div>
+        <div class="frame back"><img src="profile.jpg" alt="Wanni posing beside a superhero statue"></div>
+      </div>
+      <figcaption>The Magician</figcaption>
+    </figure>
+    <article>
+      <h2>About Me</h2>
+      <p>I’m Wanni, a cognitive science graduate who loves turning odd ideas into websites. I’m happiest making little worlds you can click, explore and get a bit lost in.</p>
+    </article>
+  </section>
+
+  <section class="card">
+    <figure><div class="frame"><img src="wheel.webp" alt="Wheel of Fortune tarot card"></div><figcaption>Wheel of Fortune</figcaption></figure>
+    <article><h2>Recent Works</h2><ul id="recent"></ul></article>
+  </section>
+
+  <section class="card">
+    <figure><div class="frame"><img src="hermit.webp" alt="The Hermit tarot card"></div><figcaption>The Hermit</figcaption></figure>
+    <article>
+      <h2>Contacts</h2>
+      <p>Have an idea for something strange? I’d love to hear it.</p>
+      <p><a href="mailto:syafawanniazmi@gmail.com">syafawanniazmi@gmail.com</a><br><a href="tel:+601123112125">+60 11 2311 2125</a></p>
+    </article>
+  </section>
+
+  <section class="card">
+    <figure><div class="frame"><img src="fool.webp" alt="The Fool tarot card"></div><figcaption>The Fool</figcaption></figure>
+    <article>
+      <h2>Other Works</h2>
+      <ul id="other"></ul>
+      <p><a href="https://www.tiktok.com/@simplylovelystore" target="_blank" rel="noreferrer">TikTok affiliate videos</a><br>
+      <a href="https://www.instagram.com/tv/CV-ZJN4jHlY/" target="_blank" rel="noreferrer">Instagram edits</a></p>
+    </article>
+  </section>
+
+  <section id="try">
+    <h2>Try Me</h2>
+    <div class="book" id="book">
+      <div class="pages">
+        <div id="list"></div>
+        <div>
+          <h3 id="name"></h3>
+          <p><a id="ext" target="_blank" rel="noreferrer">Open in a new tab</a></p>
+          <iframe id="live" title="Live project preview" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+        </div>
+      </div>
+      <div class="cover" aria-hidden="true"><b>The Grimoire</b>✦ ☾ ✦</div>
+    </div>
+  </section>
 </main>
-    
+
 <footer>© 2026 Wanichester. All rights reserved.</footer>
-    
+
 <script>
-const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const P=[['Paper Dollhouse','paper-dollhouse/'],['Padawan Chocolate','padawan-chocolate/'],['Matryoshka','matryoshka/'],['Knight','Knight/'],['Search Bob','search-bob/'],['Coquette Unscrambler','coquette-unscrambler/'],['Raon','raon/'],['Lumon','lumon/index.html']].map(([n,p])=>[n,'https://wanichester96.github.io/'+p]);
-P.forEach(([n,u],i)=>{$(i<4?'w1':'w2').innerHTML+=`<li><a href="${u}" target="_blank" rel="noreferrer">${n}</a></li>`;
-const b=document.createElement('button');b.textContent=n;b.onclick=()=>pick(i);$('idx').append(b)});
-let cur=0,opened=false;
-function pick(i){cur=i;const[n,u]=P[i];$('name').textContent=n;$('ext').href=u;if(opened)$('live').src=u;[...$('idx').children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j))}
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+/* Projects and grimoire */
+const projects = [
+  ['Paper Dollhouse', 'paper-dollhouse/'], ['Padawan Chocolate', 'padawan-chocolate/'],
+  ['Matryoshka', 'matryoshka/'], ['Knight', 'Knight/'], ['Search Bob', 'search-bob/'],
+  ['Coquette Unscrambler', 'coquette-unscrambler/'], ['Raon', 'raon/'], ['Lumon', 'lumon/index.html']
+].map(([name, path]) => ({ name, url: 'https://wanichester96.github.io/' + path }));
+
+let current = 0, opened = false;
+function pick(i) {
+  current = i;
+  const { name, url } = projects[i];
+  $('name').textContent = name;
+  $('ext').href = url;
+  if (opened) $('live').src = url;
+  [...$('list').children].forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+}
+projects.forEach(({ name, url }, i) => {
+  $(i < 4 ? 'recent' : 'other').insertAdjacentHTML('beforeend', `<li><a href="${url}" target="_blank" rel="noreferrer">${name}</a></li>`);
+  const button = document.createElement('button');
+  button.textContent = name;
+  button.onclick = () => pick(i);
+  $('list').append(button);
+});
 pick(0);
-new IntersectionObserver(([e])=>{if(e.isIntersecting&&!opened){opened=true;$('book').classList.add('open');pick(cur)}},{threshold:.3}).observe($('book'));
-const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{threshold:.4});
-document.querySelectorAll('section.c').forEach(s=>io.observe(s));
-for(const[id,k]of[['sp',1],['sp2',1.04]]){let d='M0 0';for(let t=0;t<52;t+=.15){const r=t*2*k;d+=`L${r*Math.cos(t)} ${r*Math.sin(t)}`}$(id).setAttribute('d',d)}
-const c=$('sky'),x=c.getContext('2d');let W,H,S;
-function size(){W=c.width=innerWidth;H=c.height=innerHeight;S=Array.from({length:170},()=>[Math.random()*W,Math.random()*H,Math.random()*1.6+.3,Math.random()*7])}
-size();addEventListener('resize',size);
-function sky(t){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#06070f');g.addColorStop(.7,'#141130');g.addColorStop(1,'#0a0c18');x.fillStyle=g;x.fillRect(0,0,W,H);
-x.fillStyle='#e9e0c4';x.shadowColor='#e9e0c4';x.shadowBlur=14;x.beginPath();x.arc(W*.84,H*.18,44,0,7);x.fill();x.shadowBlur=0;
-x.strokeStyle='#8878b822';x.lineWidth=2;for(let n=0;n<4;n++){x.beginPath();const cx=W*(.12+n*.27),cy=H*(.2+(n%2)*.45);for(let a=0;a<17;a+=.2){const r=a*5,q=a+t/4000*(n%2?1:-1);x.lineTo(cx+r*Math.cos(q),cy+r*Math.sin(q))}x.stroke()}
-for(const[a,b,r,p]of S){x.globalAlpha=.55+.45*Math.sin(t/700+p);x.beginPath();x.arc((a+t*r*.006)%W,(b-scrollY*r*.08%H+H)%H,r,0,7);x.fill()}x.globalAlpha=1}
-let mx=innerWidth/2,my=innerHeight/2,moved=-1e4,lx=0,start=0,pos=0,introDone=calm;
-const point=e=>{mx=e.clientX;my=e.clientY;moved=performance.now()};
-addEventListener('pointermove',point);addEventListener('pointerdown',point);
-const mix=(a,b,k)=>a+(b-a)*k,cl=v=>Math.max(-1,Math.min(1,v)),cat=$('cat'),body=cat.firstElementChild,vi=$('vi'),vd=$('vd'),vl=$('vl');
-const show=v=>[vi,vd,vl].forEach(o=>o.classList.toggle('on',o===v));
-vi.onended=vi.onerror=()=>introDone=true;
-function tick(t){sky(calm?0:t);
-const w=innerWidth,h=innerHeight,small=w<700;
-pos=mix(pos,Math.min(1,scrollY/(h*.8)),.08);
-const big=Math.min(w/520,h*.85/480),mini=(small?260:440)/854;
-let s=mix(big,mini,pos),X=mix(w/2-400*s,w-620*mini,pos),Y=mix(h*.42-240*s,h-470*mini,pos);
-let e=1;if(!introDone){e=Math.max(0,(vi.currentTime/(vi.duration||4)-.35)/.65);e=e*e*(3-2*e);const z=Math.max(w/854,h/480);s=mix(z,s,e);X=mix(w/2-427*z,X,e);Y=mix(h/2-240*z,Y,e)}
-cat.classList.toggle('soft',e>.6);
-cat.style.transform=`translate(${X}px,${Y}px) scale(${s})`;
-const idle=t-moved>1800;
-lx=mix(lx,idle?0:cl((mx-(X+400*s))/(w*.4)),.09);
-if(!introDone)show(vi);
-else if(calm){show(vd)}
-else if(idle&&Math.abs(lx)<.08){show(vd);if(vd.paused)vd.play().catch(()=>{})}
-else{show(vl);const d=vl.duration;if(d&&!vl.seeking){const f=.56,at=(lx<0?f*(1+lx):f+(1-f)*lx)*(d-.05);if(Math.abs(at-vl.currentTime)>.04)vl.currentTime=at}}
-const ly=idle?0:cl((my-(Y+170*s))/(h*.5));
-body.style.transform=calm?'':`translate(${lx*8}px,${ly*8}px) rotate(${lx*2}deg) scale(${1+Math.sin(t/900)*.006})`;
-requestAnimationFrame(tick)}
+
+new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting || opened) return;
+  opened = true;
+  $('book').classList.add('open');
+  pick(current);
+}, { threshold: .3 }).observe($('book'));
+
+const reveal = new IntersectionObserver(entries =>
+  entries.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), { threshold: .3 });
+document.querySelectorAll('section.card').forEach(s => reveal.observe(s));
+
+/* Pointer */
+let mx = innerWidth / 2, my = innerHeight / 2, movedAt = -1e4;
+function point(e) { mx = e.clientX; my = e.clientY; movedAt = performance.now(); }
+addEventListener('pointermove', point);
+addEventListener('pointerdown', point);
+
+/* Tarot flip: mouse nearby, tap or keyboard */
+const flip = $('flip');
+let tapped = false, mouse = false;
+addEventListener('pointermove', e => mouse = e.pointerType === 'mouse');
+flip.addEventListener('click', () => { if (!mouse) tapped = !tapped; });
+function updateFlip() {
+  const r = flip.getBoundingClientRect();
+  const near = mouse && Math.hypot(mx - (r.left + r.width / 2), my - (r.top + r.height / 2)) < r.width;
+  flip.classList.toggle('over', near || tapped || flip.matches(':focus-visible'));
+}
+
+/* Snow */
+const canvas = $('snow'), ctx = canvas.getContext('2d');
+let flakes = [];
+function resize() {
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+  flakes = Array.from({ length: innerWidth < 700 ? 80 : 160 }, () =>
+    ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: Math.random() * 1.8 + .5, p: Math.random() * 7 }));
+}
+addEventListener('resize', resize);
+resize();
+function snow(t) {
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#fff6dc';
+  for (const f of flakes) {
+    ctx.globalAlpha = .5 + .4 * Math.sin(t / 700 + f.p);
+    ctx.beginPath();
+    ctx.arc((f.x + Math.sin(t / 2000 + f.p) * 20 + W) % W, (f.y + t * f.r * .012) % H, f.r, 0, 7);
+    ctx.fill();
+  }
+}
+
+/* Big video cat */
+const intro = $('intro'), idle = $('idle'), look = $('look');
+let introDone = calm, lean = 0;
+intro.onended = intro.onerror = () => introDone = true;
+const show = v => [intro, idle, look].forEach(o => o.classList.toggle('on', o === v));
+function bigCat(t) {
+  $('cat').style.opacity = clamp(1 - scrollY / (innerHeight * .6), 0, 1);
+  if (scrollY > innerHeight) return;
+  const resting = t - movedAt > 1800;
+  lean += ((resting ? 0 : clamp((mx - innerWidth / 2) / (innerWidth * .4), -1, 1)) - lean) * .09;
+  if (!introDone) return show(intro);
+  if (calm || (resting && Math.abs(lean) < .08)) {
+    show(idle);
+    if (!calm && idle.paused) idle.play().catch(() => {});
+    return;
+  }
+  show(look);
+  const d = look.duration;
+  if (d && !look.seeking) {
+    const mid = .56, at = (lean < 0 ? mid * (1 + lean) : mid + (1 - mid) * lean) * (d - .05);
+    if (Math.abs(at - look.currentTime) > .04) look.currentTime = at;
+  }
+}
+
+/* Mini clay cat: walks after the cursor, sits when it arrives */
+const pet = $('pet');
+let px = -150, py = innerHeight - 150, facing = 1;
+function miniCat() {
+  const active = scrollY > innerHeight * .5;
+  pet.classList.toggle('show', active);
+  if (!active) return;
+  const size = pet.offsetWidth;
+  const tx = clamp(mx - size / 2 - facing * size * .7, 0, innerWidth - size);
+  const ty = clamp(my - size * .35, 0, innerHeight - size);
+  const dx = tx - px, dy = ty - py, dist = Math.hypot(dx, dy);
+  if (dist > 6) {
+    const step = calm ? dist : Math.min(dist * .08, 11);
+    px += dx / dist * step;
+    py += dy / dist * step;
+    if (Math.abs(dx) > 30) facing = Math.sign(dx);
+  }
+  pet.classList.toggle('moving', dist > 14 && !calm);
+  pet.style.transform = `translate(${px}px, ${py}px) scaleX(${facing})`;
+}
+
+function tick(t) {
+  snow(calm ? 0 : t);
+  bigCat(t);
+  miniCat();
+  updateFlip();
+  requestAnimationFrame(tick);
+}
 requestAnimationFrame(tick);
-let going=false;
-const go=()=>{if(going)return;going=true;setTimeout(()=>{$('load').classList.add('done');start=1;if(!introDone)vi.play().catch(()=>introDone=true);setTimeout(()=>introDone=true,6000)},calm?0:1800)};
-if(vi.readyState>2)go();else vi.addEventListener('canplaythrough',go);setTimeout(go,6000);
+
+/* Start when the intro is ready (or after 6s) */
+let started = false;
+function start() {
+  if (started) return;
+  started = true;
+  $('load').classList.add('done');
+  if (!introDone) intro.play().catch(() => introDone = true);
+  setTimeout(() => introDone = true, 6000);
+}
+if (intro.readyState > 2) start();
+else intro.addEventListener('canplaythrough', start);
+setTimeout(start, 6000);
 </script>
-  </body>
+</body>
 </html>
