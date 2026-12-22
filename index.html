@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wanichester: a portfolio after dark</title>
+<link rel="icon" href="favicon.png">
 <meta name="claude:search" content="A celestial claymation and tarot portfolio. A mini clay cat follows your cursor, tarot cards introduce each section, and a spellbook previews web projects live.">
-<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=IM+Fell+English&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=IM+Fell+English&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=DM+Mono&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root { color-scheme: dark; --ink: #0b1530; --bone: #eadfc4; --gold: #d9b56f; }
 * { box-sizing: border-box; }
@@ -23,15 +24,40 @@ a { color: var(--gold); }
 #snow { z-index: -1; }
 @media (orientation: portrait) { #bg { background-image: url("https://d8j0ntlcm91z4.cloudfront.net/user_3NhToTfLSsdV0wcH5ftIoeP9eqS/hf_20261222_234019_407cd5b2-30f6-48a0-a1b5-8357486caaef.png"); } }
 
-/* Loader */
-#load { position: fixed; inset: 0; z-index: 20; background: var(--ink); display: grid; place-items: center; font: 2rem 'UnifrakturMaguntia', serif; transition: opacity .8s; }
-#load.done { opacity: 0; pointer-events: none; }
+/* Loader: intro video inside a swirl */
+#load { position: fixed; inset: 0; z-index: 20; background: #090d11; display: grid; place-items: center; overflow: hidden; cursor: pointer; transition: opacity .9s, scale .9s; }
+#load.done { opacity: 0; scale: 1.15; pointer-events: none; }
+#load video { grid-area: 1 / 1; width: min(100%, 900px); opacity: .75; -webkit-mask: radial-gradient(closest-side, #000 45%, #0000); mask: radial-gradient(closest-side, #000 45%, #0000); }
+#load svg { grid-area: 1 / 1; width: min(92vmin, 720px); color: #d7b17b; opacity: .55; animation: vortex 7s linear infinite; }
+#load p { position: absolute; bottom: 8vh; margin: 0; font: .85rem 'DM Mono', monospace; letter-spacing: .2em; color: #d7b17b; }
+@keyframes vortex { to { rotate: 360deg; } }
 
-/* Big video cat (top of page only) */
-#cat { position: fixed; left: 50%; top: 45%; width: max(720px, 70vw); aspect-ratio: 16 / 9; transform: translate(-50%, -50%); pointer-events: none;
-  -webkit-mask: radial-gradient(ellipse 44% 58% at 50% 52%, #000 68%, #0000 100%); mask: radial-gradient(ellipse 44% 58% at 50% 52%, #000 68%, #0000 100%); }
-#cat video { position: absolute; width: 100%; height: 100%; opacity: 0; transition: opacity .35s; }
-#cat video.on { opacity: 1; }
+/* Header */
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; max-width: 1600px; margin: auto; padding: 1rem 5.3%; font-family: 'Manrope', sans-serif; }
+.top a { text-decoration: none; }
+.brand { font: 1.85rem 'UnifrakturMaguntia', serif; }
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 2rem; font-size: .9rem; }
+nav a { color: #c8c3b7; padding: .5rem 0; }
+nav a:hover { color: var(--gold); }
+.btn { display: inline-block; padding: .65rem 1.25rem; border: 1px solid #d7b17ba6; background: #090d11a6; font: .85rem 'DM Mono', monospace; letter-spacing: .12em; text-decoration: none; }
+.btn:hover { background: var(--gold); color: #090d11; }
+
+/* Cat box */
+.hero { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: max(620px, 80svh); max-width: 1600px; margin: 0 5.3%; border: 1px solid #d7b17b80; background: #090d11e6; padding: 4rem 6%; }
+.hero::after { content: ""; position: absolute; inset: 12px; border: 1px solid #d7b17b4d; pointer-events: none; }
+.corner { position: absolute; z-index: 2; width: 56px; color: var(--gold); }
+.corner.tl { top: 12px; left: 12px; } .corner.tr { top: 12px; right: 12px; rotate: 90deg; }
+.corner.br { bottom: 12px; right: 12px; rotate: 180deg; } .corner.bl { bottom: 12px; left: 12px; rotate: -90deg; }
+#familiar { position: absolute; z-index: -1; right: -4%; bottom: -5%; width: 76%; -webkit-mask: radial-gradient(ellipse 70% 73% at 52% 39%, #000 60%, #0000 96%); mask: radial-gradient(ellipse 70% 73% at 52% 39%, #000 60%, #0000 96%); }
+#familiar svg { display: block; width: 100%; animation: breathe-cat 7s ease-in-out infinite; }
+#blink { opacity: 0; animation: blink 8s linear 2s infinite; }
+@keyframes breathe-cat { 50% { translate: 0 -5px; rotate: .5deg; } }
+@keyframes blink { 39% , 93% { opacity: 1; } 0%, 37%, 41%, 91%, 95%, 100% { opacity: 0; } }
+.hero-text { font-family: 'Manrope', sans-serif; }
+.eyebrow { margin: 0; font: .85rem 'DM Mono', monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.hero h1 { margin: 1rem 0; font: 500 clamp(3.6rem, 8vw, 8.5rem)/.86 'Cormorant Garamond', serif; letter-spacing: -.05em; color: #f1e5ce; }
+.hero h1 em { color: var(--gold); }
+.hero-text p.lede { max-width: 300px; margin: 1.5rem 0 2rem; font-size: 1rem; line-height: 1.8; color: #c8c3b7; }
 
 /* Mini clay cat follower */
 #pet { position: fixed; left: 0; top: 0; z-index: 10; width: 130px; height: 130px; pointer-events: none; opacity: 0; transition: opacity .4s; }
@@ -44,12 +70,17 @@ a { color: var(--gold); }
 @keyframes breathe { 50% { scale: 1.03 .97; } }
 
 /* Sections */
-header { position: relative; height: 100vh; display: flex; align-items: flex-end; justify-content: center; text-align: center; padding: 0 1rem 4vh; text-shadow: 0 3px 16px #000; }
-header h1 { margin: 0; }
+section[id] { scroll-margin-top: 1rem; }
 section.card { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4vw; max-width: 1100px; margin: auto; padding: 4rem 6vw; }
 section.card:nth-of-type(even) figure { order: 2; }
 article { background: #0b1530d9; border: 1px solid #d9b56f66; border-radius: 14px; padding: 1.5rem 2rem; }
 ul { padding: 0; list-style: none; }
+.tags { display: flex; flex-wrap: wrap; gap: .8rem; }
+.tag { display: inline-block; padding: .55rem 1.1rem; border: 2px solid var(--gold); border-radius: 999px 40px 999px 40px; background: #2b1a3acc; color: var(--bone); text-decoration: none; box-shadow: 0 4px 0 #8a6a35; transition: translate .2s, rotate .2s; }
+.tag::before { content: "✦ "; color: var(--gold); }
+.tag:hover, .tag:focus-visible { translate: 0 -3px; rotate: -3deg; background: var(--gold); color: #1c0c16; }
+.tags li:nth-child(even) .tag:hover { rotate: 3deg; }
+.tag:hover::before { color: inherit; }
 
 /* Tarot cards */
 figure { margin: 0 auto; width: min(100%, 290px); opacity: 0; translate: -40px 40px; transition: opacity .7s, translate .7s; }
@@ -83,6 +114,9 @@ iframe { width: 100%; height: 430px; border: 1px solid #6b4a2a; background: #fff
 footer { text-align: center; padding: 2rem; background: #0b1530e6; }
 
 @media (max-width: 700px) {
+  nav { order: 3; width: 100%; gap: 0 1.2rem; }
+  .hero { margin: 0 12px; min-height: 680px; align-items: flex-end; padding: 3rem 2rem; }
+  #familiar { right: -13%; top: 3%; bottom: auto; width: 125%; }
   section.card, .pages { grid-template-columns: 1fr; }
   section.card:nth-of-type(n) figure { order: 0; width: 230px; }
   #pet { width: 88px; height: 88px; }
@@ -95,12 +129,10 @@ footer { text-align: center; padding: 2rem; background: #0b1530e6; }
 <body>
 <div id="bg"></div>
 <canvas id="snow"></canvas>
-<div id="load" role="status">Summoning…</div>
-
-<div id="cat" role="img" aria-label="A black clay and yarn cat with amber eyes">
+<div id="load" role="status">
   <video id="intro" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NhToTfLSsdV0wcH5ftIoeP9eqS/bfae1427-27e9-4943-8f76-1a05010c6454.mp4" muted playsinline preload="auto"></video>
-  <video id="idle" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NhToTfLSsdV0wcH5ftIoeP9eqS/17dd6631-1066-4d59-93c2-9a9090b2971d.mp4" muted playsinline preload="auto" loop></video>
-  <video id="look" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NhToTfLSsdV0wcH5ftIoeP9eqS/5a41a946-2b1d-45dc-817f-a12c830d6bf4.mp4" muted playsinline preload="auto"></video>
+  <svg viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="90" cy="90" r="83" stroke-dasharray="1 4"/><path transform="rotate(0 90 90)" d="M89 90c-13-1-13-14-4-19 14-8 36 1 37 19 2 31-34 54-62 37-21-13-34-42-23-69"/><path transform="rotate(90 90 90)" d="M89 90c-13-1-13-14-4-19 14-8 36 1 37 19 2 31-34 54-62 37-21-13-34-42-23-69"/><path transform="rotate(180 90 90)" d="M89 90c-13-1-13-14-4-19 14-8 36 1 37 19 2 31-34 54-62 37-21-13-34-42-23-69"/><path transform="rotate(270 90 90)" d="M89 90c-13-1-13-14-4-19 14-8 36 1 37 19 2 31-34 54-62 37-21-13-34-42-23-69"/></svg>
+  <p>Opening the veil… tap to skip</p>
 </div>
 
 <div id="pet" aria-hidden="true">
@@ -108,13 +140,48 @@ footer { text-align: center; padding: 2rem; background: #0b1530e6; }
   <img class="walk" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NhToTfLSsdV0wcH5ftIoeP9eqS/57c35225-5ff3-413b-a389-6b20bf70aefb.png" alt="">
 </div>
 
-<header><div><h1>Wanichester</h1>Scroll, the cat is coming with you.</div></header>
+<header class="top">
+  <a class="brand" href="#">✧ Wanichester</a>
+  <nav aria-label="Sections"><a href="#about">About Me</a><a href="#works">Recent Works</a><a href="#contact">Contacts</a><a href="#more">Other Works</a></nav>
+  <a class="btn" href="#try">✦ Try Me</a>
+</header>
 
 <main>
-  <section class="card">
+  <div class="hero">
+    <svg class="corner tl" viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 62V0h62M0 38C20 38 37 21 38 0M0 26C12 27 26 13 26 0M4 4c13-3 13 9 7 7C9 5 16 6 17 13c1 8-10 8-13 4"/></svg><svg class="corner tr" viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 62V0h62M0 38C20 38 37 21 38 0M0 26C12 27 26 13 26 0M4 4c13-3 13 9 7 7C9 5 16 6 17 13c1 8-10 8-13 4"/></svg><svg class="corner br" viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 62V0h62M0 38C20 38 37 21 38 0M0 26C12 27 26 13 26 0M4 4c13-3 13 9 7 7C9 5 16 6 17 13c1 8-10 8-13 4"/></svg><svg class="corner bl" viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 62V0h62M0 38C20 38 37 21 38 0M0 26C12 27 26 13 26 0M4 4c13-3 13 9 7 7C9 5 16 6 17 13c1 8-10 8-13 4"/></svg>
+    <div id="familiar">
+      <svg viewBox="0 0 768 512" role="img" aria-label="A curious black yarn and clay cat with amber eyes">
+            <image href="art/familiar.webp" width="768" height="512" />
+            <defs>
+              <clipPath id="eye-shapes"><path d="M270 283Q265 254 302 246c28-4 45 16 54 49-7 19-43 29-63 18-15-8-21-21-23-30Zm166-24q-2-31 25-49c18-12 41-8 47 10 11 32-16 63-48 66q-19 1-24-27Z" /></clipPath>
+            </defs>
+            <g clip-path="url(#eye-shapes)">
+              <g id="pupils">
+                <g fill="#100e09" stroke="#513116" stroke-width=".8">
+                  <path d="M315 251q15 13 8 43l-4 12q-10-11-11-32-1-17 7-23Z" />
+                  <path d="M462 216q13 10 15 37l-2 17q-13-11-17-31-4-16 4-23Z" />
+                </g>
+                <g fill="#fbeece"><ellipse cx="318" cy="259" rx="3.9" ry="4.6" opacity=".85" /><ellipse cx="467" cy="225" rx="3.5" ry="4.2" opacity=".88" /><circle cx="323" cy="266" r="1.4" opacity=".7" /><circle cx="472" cy="232" r="1.3" opacity=".7" /></g>
+              </g>
+              <g id="blink" fill="#0b0e10">
+                <path d="M263 234h99v88h-99zm168-34h86v91h-86z" />
+                <path d="M269 287q43 26 85-5m82-23q41 12 72-23" fill="none" stroke="#414346" stroke-width="2" />
+              </g>
+            </g>
+          </svg>
+    </div>
+    <div class="hero-text">
+      <p class="eyebrow">✧ A portfolio after dark</p>
+      <h1>Step into<br><em>the strange.</em></h1>
+      <p class="lede">A collection of curious creations, little experiments, and other things that go bump in the browser.</p>
+      <a class="btn" href="#about">Follow the familiar ↓</a>
+    </div>
+  </div>
+
+  <section class="card" id="about">
     <figure class="flip" id="flip" tabindex="0" aria-label="The Magician card. Turns over to show Wanni’s photo.">
       <div class="inner">
-        <div class="frame front"><img src="magicians.webp" alt="The Magician tarot card"></div>
+        <div class="frame front"><img src="art/magicians.webp" alt="The Magician tarot card"></div>
         <div class="frame back"><img src="profile.jpg" alt="Wanni posing beside a superhero statue"></div>
       </div>
       <figcaption>The Magician</figcaption>
@@ -125,13 +192,13 @@ footer { text-align: center; padding: 2rem; background: #0b1530e6; }
     </article>
   </section>
 
-  <section class="card">
-    <figure><div class="frame"><img src="wheel.webp" alt="Wheel of Fortune tarot card"></div><figcaption>Wheel of Fortune</figcaption></figure>
-    <article><h2>Recent Works</h2><ul id="recent"></ul></article>
+  <section class="card" id="works">
+    <figure><div class="frame"><img src="art/wheel.webp" alt="Wheel of Fortune tarot card"></div><figcaption>Wheel of Fortune</figcaption></figure>
+    <article><h2>Recent Works</h2><ul class="tags" id="recent"></ul></article>
   </section>
 
-  <section class="card">
-    <figure><div class="frame"><img src="hermit.webp" alt="The Hermit tarot card"></div><figcaption>The Hermit</figcaption></figure>
+  <section class="card" id="contact">
+    <figure><div class="frame"><img src="art/hermit.webp" alt="The Hermit tarot card"></div><figcaption>The Hermit</figcaption></figure>
     <article>
       <h2>Contacts</h2>
       <p>Have an idea for something strange? I’d love to hear it.</p>
@@ -139,13 +206,13 @@ footer { text-align: center; padding: 2rem; background: #0b1530e6; }
     </article>
   </section>
 
-  <section class="card">
-    <figure><div class="frame"><img src="fool.webp" alt="The Fool tarot card"></div><figcaption>The Fool</figcaption></figure>
+  <section class="card" id="more">
+    <figure><div class="frame"><img src="art/fool.webp" alt="The Fool tarot card"></div><figcaption>The Fool</figcaption></figure>
     <article>
       <h2>Other Works</h2>
-      <ul id="other"></ul>
-      <p><a href="https://www.tiktok.com/@simplylovelystore" target="_blank" rel="noreferrer">TikTok affiliate videos</a><br>
-      <a href="https://www.instagram.com/tv/CV-ZJN4jHlY/" target="_blank" rel="noreferrer">Instagram edits</a></p>
+      <ul class="tags" id="other"></ul>
+      <ul class="tags"><li><a class="tag" href="https://www.tiktok.com/@simplylovelystore" target="_blank" rel="noreferrer">TikTok affiliate videos</a></li>
+      <li><a class="tag" href="https://www.instagram.com/tv/CV-ZJN4jHlY/" target="_blank" rel="noreferrer">Instagram edits</a></li></ul>
     </article>
   </section>
 
@@ -189,7 +256,7 @@ function pick(i) {
   [...$('list').children].forEach((b, j) => b.setAttribute('aria-pressed', i === j));
 }
 projects.forEach(({ name, url }, i) => {
-  $(i < 4 ? 'recent' : 'other').insertAdjacentHTML('beforeend', `<li><a href="${url}" target="_blank" rel="noreferrer">${name}</a></li>`);
+  $(i < 4 ? 'recent' : 'other').insertAdjacentHTML('beforeend', `<li><a class="tag" href="${url}" target="_blank" rel="noreferrer">${name}</a></li>`);
   const button = document.createElement('button');
   button.textContent = name;
   button.onclick = () => pick(i);
@@ -248,28 +315,18 @@ function snow(t) {
   }
 }
 
-/* Big video cat */
-const intro = $('intro'), idle = $('idle'), look = $('look');
-let introDone = calm, lean = 0;
-intro.onended = intro.onerror = () => introDone = true;
-const show = v => [intro, idle, look].forEach(o => o.classList.toggle('on', o === v));
-function bigCat(t) {
-  $('cat').style.opacity = clamp(1 - scrollY / (innerHeight * .6), 0, 1);
-  if (scrollY > innerHeight) return;
-  const resting = t - movedAt > 1800;
-  lean += ((resting ? 0 : clamp((mx - innerWidth / 2) / (innerWidth * .4), -1, 1)) - lean) * .09;
-  if (!introDone) return show(intro);
-  if (calm || (resting && Math.abs(lean) < .08)) {
-    show(idle);
-    if (!calm && idle.paused) idle.play().catch(() => {});
-    return;
-  }
-  show(look);
-  const d = look.duration;
-  if (d && !look.seeking) {
-    const mid = .56, at = (lean < 0 ? mid * (1 + lean) : mid + (1 - mid) * lean) * (d - .05);
-    if (Math.abs(at - look.currentTime) > .04) look.currentTime = at;
-  }
+/* Hero cat: eyes and head follow the cursor */
+const familiar = $('familiar'), pupils = $('pupils');
+let lookX = 0, lookY = 0;
+function heroCat(t) {
+  if (calm || scrollY > innerHeight) return;
+  const box = familiar.getBoundingClientRect(), resting = t - movedAt > 1500;
+  const aimX = resting ? Math.sin(t / 1320) * .35 : clamp((mx - box.left - box.width * .5) / (box.width * .45), -1, 1);
+  const aimY = resting ? Math.cos(t / 1830) * .28 : clamp((my - box.top - box.height * .5) / (box.height * .45), -1, 1);
+  lookX += (aimX - lookX) * .08;
+  lookY += (aimY - lookY) * .08;
+  familiar.style.transform = `translate(${lookX * 9}px, ${lookY * 7}px) rotate(${lookX * 2}deg)`;
+  pupils.setAttribute('transform', `translate(${lookX * 8} ${lookY * 5})`);
 }
 
 /* Mini clay cat: walks after the cursor, sits when it arrives */
@@ -295,25 +352,21 @@ function miniCat() {
 
 function tick(t) {
   snow(calm ? 0 : t);
-  bigCat(t);
+  heroCat(t);
   miniCat();
   updateFlip();
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
 
-/* Start when the intro is ready (or after 6s) */
-let started = false;
-function start() {
-  if (started) return;
-  started = true;
-  $('load').classList.add('done');
-  if (!introDone) intro.play().catch(() => introDone = true);
-  setTimeout(() => introDone = true, 6000);
-}
-if (intro.readyState > 2) start();
-else intro.addEventListener('canplaythrough', start);
-setTimeout(start, 6000);
+/* Loading page: play the intro, then lift the veil */
+const intro = $('intro');
+const finish = () => $('load').classList.add('done');
+intro.onended = intro.onerror = finish;
+$('load').onclick = finish;
+if (calm || location.hash) finish();
+else intro.play().catch(() => setTimeout(finish, 2000));
+setTimeout(finish, 6000);
 </script>
 </body>
 </html>
