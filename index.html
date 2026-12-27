@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wanichester: a portfolio after dark</title>
+<link rel="icon" href="favicon.png">
+<meta name="claude:search" content="A celestial claymation and tarot portfolio. A mini clay cat follows your cursor, tarot cards introduce each section, and a spellbook previews web projects live.">
+<link href="https://fonts.googleapis.com/css2?family=Elsie+Swash+Caps:wght@400;900&family=Viaoda+Libre&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: dark; --ink: #0b1530; --bone: #eadfc4; --gold: #d9b56f; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ink); color: var(--bone); font: 1.2rem/1.6 'Viaoda Libre', serif; overflow-x: hidden; }
+h1, h2, h3 { font-family: 'Elsie Swash Caps', serif; font-weight: 400; line-height: 1.05; margin: 0 0 .3em; }
+h1 { font-size: clamp(3rem, 9vw, 7rem); }
+h2 { font-size: clamp(3rem, 7vw, 5.5rem); }
+h3 { font-size: 2.2rem; }
+a { color: var(--gold); }
+
+/* Sky and falling snow */
+#bg, #snow { position: fixed; inset: 0; width: 100%; height: 100lvh; pointer-events: none; }
+#bg { z-index: -2; background: var(--ink) url("sky-wide.webp") center / cover no-repeat; }
+#snow { z-index: -1; }
+@media (orientation: portrait) { #bg { background-image: url("sky-tall.webp"); } }
+
+/* Loader: intro video inside a swirl */
+#load { position: fixed; inset: 0; z-index: 20; background: #090d11; display: grid; place-items: center; overflow: hidden; cursor: pointer; transition: opacity .9s, scale .9s; }
+#load.done { opacity: 0; scale: 1.15; pointer-events: none; }
+#load video { grid-area: 1 / 1; width: min(100%, 900px); opacity: .75; -webkit-mask: radial-gradient(closest-side, #000 45%, #0000); mask: radial-gradient(closest-side, #000 45%, #0000); }
+#load svg { grid-area: 1 / 1; width: min(92vmin, 720px); color: #d7b17b; opacity: .55; animation: vortex 7s linear infinite; }
+#load p { position: absolute; bottom: 8vh; margin: 0; font: .85rem 'Viaoda Libre', serif; letter-spacing: .2em; color: #d7b17b; }
+@keyframes vortex { to { rotate: 360deg; } }
+
+/* Header */
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; max-width: 1600px; margin: auto; padding: 1rem 5.3%; font-family: 'Viaoda Libre', serif; }
+.top a { text-decoration: none; }
+.brand { font: 1.85rem 'Elsie Swash Caps', serif; }
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 2rem; font-size: .9rem; }
+nav a { color: #c8c3b7; padding: .5rem 0; }
+nav a:hover { color: var(--gold); }
+
+/* Cat box */
+.hero { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: max(620px, 80svh); max-width: 1600px; margin: 0 5.3%; border: 1px solid #d7b17b80; background: #090d11e6; padding: 4rem 6%; }
+.hero::after { content: ""; position: absolute; inset: 12px; border: 1px solid #d7b17b4d; pointer-events: none; }
+.corner { position: absolute; z-index: 2; width: 56px; color: var(--gold); }
+.corner.tl { top: 12px; left: 12px; } .corner.tr { top: 12px; right: 12px; rotate: 90deg; }
+.corner.br { bottom: 12px; right: 12px; rotate: 180deg; } .corner.bl { bottom: 12px; left: 12px; rotate: -90deg; }
+#familiar { position: absolute; z-index: -1; right: -4%; bottom: -5%; width: 76%; -webkit-mask: radial-gradient(ellipse 70% 73% at 52% 39%, #000 60%, #0000 96%); mask: radial-gradient(ellipse 70% 73% at 52% 39%, #000 60%, #0000 96%); }
+#familiar svg { display: block; width: 100%; animation: breathe-cat 7s ease-in-out infinite; }
+#blink { opacity: 0; animation: blink 8s linear 2s infinite; }
+@keyframes breathe-cat { 50% { translate: 0 -5px; rotate: .5deg; } }
+@keyframes blink { 39% , 93% { opacity: 1; } 0%, 37%, 41%, 91%, 95%, 100% { opacity: 0; } }
+.hero-text { font-family: 'Viaoda Libre', serif; }
+.eyebrow { margin: 0; font: .85rem 'Viaoda Libre', serif; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.hero h1 { margin: 1rem 0; font: 400 clamp(3.2rem, 7vw, 7rem)/1 'Elsie Swash Caps', serif; color: #f1e5ce; }
+.hero h1 em { color: var(--gold); }
+.hero-text p.lede { max-width: 300px; margin: 1.5rem 0 2rem; font-size: 1rem; line-height: 1.8; color: #c8c3b7; }
+
+/* Mini clay cat follower */
+#pet { position: fixed; left: 0; top: 0; z-index: 10; width: 130px; height: 130px; pointer-events: none; opacity: 0; transition: opacity .4s; }
+#pet.show { opacity: 1; }
+#pet img { position: absolute; bottom: 0; width: 100%; height: 100%; object-fit: contain; transform-origin: 50% 100%; filter: drop-shadow(0 10px 8px #0009); }
+#pet .walk, #pet.moving .sit { visibility: hidden; }
+#pet.moving .walk { visibility: visible; animation: step .36s ease-in-out infinite; }
+#pet .sit { animation: breathe 3s ease-in-out infinite; }
+@keyframes step { 25% { translate: 0 -9px; rotate: -4deg; } 75% { translate: 0 -9px; rotate: 4deg; } }
+@keyframes breathe { 50% { scale: 1.03 .97; } }
+
+/* Sections */
+section[id] { scroll-margin-top: 1rem; }
+section.card { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4vw; max-width: 1100px; margin: auto; padding: 4rem 6vw; }
+section.card:nth-of-type(even) figure { order: 2; }
+article { background: #0b1530d9; border: 1px solid #d9b56f66; border-radius: 14px; padding: 1.5rem 2rem; }
+ul { padding: 0; list-style: none; }
+.tags { display: flex; flex-wrap: wrap; gap: .8rem; }
+.tag::before { content: "✦ "; color: var(--gold); }
+
+/* Tarot cards */
+figure { margin: 0 auto; width: min(100%, 290px); opacity: 0; translate: -40px 40px; transition: opacity .7s, translate .7s; }
+section.card.in figure { opacity: 1; translate: 0; }
+.frame { border: 2px solid var(--gold); border-radius: 14px; padding: 8px; background: #141013; box-shadow: 0 30px 60px #000a; }
+.frame img { width: 100%; display: block; border-radius: 8px; }
+figcaption { text-align: center; font: 1.6rem 'Elsie Swash Caps', serif; color: var(--gold); text-shadow: 0 2px 8px #000; }
+
+/* About card flips to profile photo */
+.flip { perspective: 1200px; cursor: pointer; }
+.flip .inner { position: relative; transform-style: preserve-3d; transition: transform .8s; }
+.flip.over .inner { transform: rotateY(180deg); }
+.flip .frame { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip .front img, .flip .back img { aspect-ratio: 2 / 3; object-fit: cover; }
+.flip .back { position: absolute; inset: 0; transform: rotateY(180deg); }
+
+/* Grimoire */
+#try { padding: 8vh 4vw 25vh; text-align: center; }
+#try > h2 { text-shadow: 0 3px 16px #000; }
+.book { max-width: 1000px; margin: auto; position: relative; perspective: 1800px; text-align: left; }
+.pages { display: grid; grid-template-columns: 1fr 1.7fr; background: #d9bf8c; color: #24170f; border: 12px solid #2b1520; border-radius: 8px 18px 18px 8px; box-shadow: 0 40px 80px #000a; }
+.pages > div { padding: 1.5rem; min-width: 0; }
+.pages > div:first-child { border-right: 3px double #6b4a2a; }
+.pages button { display: block; width: 100%; text-align: left; font: inherit; background: none; color: inherit; border: 0; border-bottom: 1px solid #8a6a45; padding: .4em; cursor: pointer; }
+.pages button[aria-pressed="true"] { background: #2b1520; color: var(--bone); }
+.pages a { color: #4a1f30; }
+iframe { width: 100%; height: 430px; border: 1px solid #6b4a2a; background: #fff; }
+.cover { position: absolute; inset: 0; background: radial-gradient(#4a2337, #1c0c16); border: 3px double var(--gold); border-radius: 8px 18px 18px 8px; display: grid; place-content: center; text-align: center; color: var(--gold); transform-origin: left; backface-visibility: hidden; transition: transform 1.6s, opacity .5s 1.1s; }
+.cover b { font: 400 3.5rem 'Elsie Swash Caps', serif; }
+.open .cover { transform: rotateY(-120deg); opacity: 0; pointer-events: none; }
+footer { text-align: center; padding: 2rem; background: #0b1530e6; }
+
+/* Scroll journey */
+.sky { position: fixed; inset: 0; z-index: -2; width: 100%; height: 100lvh; object-fit: cover; opacity: 0; pointer-events: none; }
+section.card, #try { min-height: 140vh; transform-origin: 50% 50%; }
+#try { display: grid; align-content: center; padding-block: 8vh; }
+#finale { height: 260vh; }
+#finale p { position: sticky; top: 82vh; margin: 0; text-align: center; font: 2.4rem 'Elsie Swash Caps', serif; color: var(--gold); text-shadow: 0 3px 16px #000; opacity: 0; }
+
+/* Links drift like stars */
+.tags { gap: 1rem .8rem; padding-block: .8rem; }
+.tags li { animation: drift 6s ease-in-out infinite; }
+.tags li:nth-child(2n) { animation-duration: 7.5s; animation-delay: -2s; }
+.tags li:nth-child(3n) { animation-duration: 9s; animation-delay: -5s; translate: 0 14px; }
+.tags:hover li, .tags:focus-within li { animation-play-state: paused; }
+@keyframes drift { 25% { transform: translate(7px,-12px) rotate(2deg); } 50% { transform: translate(-3px,-4px); } 75% { transform: translate(-8px,9px) rotate(-2deg); } }
+
+
+/* Glass buttons */
+.btn, .tag { display: inline-block; border: 1px solid #fff4d866; border-radius: 999px; background: linear-gradient(135deg, #ffffff2e, #ffffff0a 55%, #d9b56f26); -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5); box-shadow: inset 0 1px 0 #ffffff73, 0 8px 24px #0006; color: #fff4d8; text-decoration: none; text-shadow: 0 1px 3px #0009; transition: translate .2s, background .2s, box-shadow .2s; }
+.btn { padding: .65rem 1.4rem; font-size: 1rem; }
+.tag { padding: .6rem 1.25rem; }
+.btn:hover, .btn:focus-visible, .tag:hover, .tag:focus-visible { translate: 0 -3px; background: linear-gradient(135deg, #ffffff57, #d9b56f4d); box-shadow: inset 0 1px 0 #fff9, 0 0 22px #d9b56f99; }
+.contacts { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.2rem; }
+
+/* Looping flourish from the font reference */
+.flourish { display: block; width: min(100%, 300px); margin: -.2rem 0 .6rem; color: var(--gold); }
+
+@media (max-width: 700px) {
+  nav { order: 3; width: 100%; gap: 0 1.2rem; }
+  .hero { margin: 0 12px; min-height: 680px; align-items: flex-end; padding: 3rem 2rem; }
+  #familiar { right: -13%; top: 3%; bottom: auto; width: 125%; }
+  section.card, .pages { grid-template-columns: 1fr; }
+  section.card:nth-of-type(n) figure { order: 0; width: 230px; }
+  #pet { width: 88px; height: 88px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<video class="sky" id="v1" muted playsinline preload="auto" src="sky-scroll-hd.mp4"></video>
+<video class="sky" id="v2" muted playsinline preload="metadata" src="cat-finale-hd.mp4"></video>
+<canvas id="snow"></canvas>
+<div id="load" role="status">
+  <video id="intro" src="intro.mp4" muted playsinline preload="auto"></video>
+  <svg viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="90" cy="90" r="83" stroke-dasharray="1 4"/><path transform="rotate(0 90 90)" d="M89 90c-13-1-13-14-4-19 14-8 36 1 37 19 2 31-34 54-62 37-21-13-34-42-23-69"/><path transform="rotate(90 90 90)" d="M89 90c-13-1-13-14-4-19 14-8 36 1 37 19 2 31-34 54-62 37-21-13-34-42-23-69"/><path transform="rotate(180 90 90)" d="M89 90c-13-1-13-14-4-19 14-8 36 1 37 19 2 31-34 54-62 37-21-13-34-42-23-69"/><path transform="rotate(270 90 90)" d="M89 90c-13-1-13-14-4-19 14-8 36 1 37 19 2 31-34 54-62 37-21-13-34-42-23-69"/></svg>
+  <p>Opening the veil… tap to skip</p>
+</div>
+
+<div id="pet" aria-hidden="true">
+  <img class="sit" src="pet-sit.webp" alt="">
+  <img class="walk" src="pet-walk.webp" alt="">
+</div>
+
+<header class="top">
+  <a class="brand" href="#">✧ Wanichester</a>
+  <nav aria-label="Sections"><a href="#about">About Me</a><a href="#works">All Works</a><a href="#contact">Contacts</a><a href="#more">Other Works</a></nav>
+  <a class="btn" href="#try">✦ Try Me</a>
+</header>
+
+<main>
+  <div class="hero">
+    <svg class="corner tl" viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 62V0h62M0 38C20 38 37 21 38 0M0 26C12 27 26 13 26 0M4 4c13-3 13 9 7 7C9 5 16 6 17 13c1 8-10 8-13 4"/></svg><svg class="corner tr" viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 62V0h62M0 38C20 38 37 21 38 0M0 26C12 27 26 13 26 0M4 4c13-3 13 9 7 7C9 5 16 6 17 13c1 8-10 8-13 4"/></svg><svg class="corner br" viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 62V0h62M0 38C20 38 37 21 38 0M0 26C12 27 26 13 26 0M4 4c13-3 13 9 7 7C9 5 16 6 17 13c1 8-10 8-13 4"/></svg><svg class="corner bl" viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 62V0h62M0 38C20 38 37 21 38 0M0 26C12 27 26 13 26 0M4 4c13-3 13 9 7 7C9 5 16 6 17 13c1 8-10 8-13 4"/></svg>
+    <div id="familiar">
+      <svg viewBox="0 0 768 512" role="img" aria-label="A curious black yarn and clay cat with amber eyes">
+            <image href="familiar.webp" width="768" height="512" />
+            <defs>
+              <clipPath id="eye-shapes"><path d="M270 283Q265 254 302 246c28-4 45 16 54 49-7 19-43 29-63 18-15-8-21-21-23-30Zm166-24q-2-31 25-49c18-12 41-8 47 10 11 32-16 63-48 66q-19 1-24-27Z" /></clipPath>
+            </defs>
+            <g clip-path="url(#eye-shapes)">
+              <g id="pupils">
+                <g fill="#100e09" stroke="#513116" stroke-width=".8">
+                  <path d="M315 251q15 13 8 43l-4 12q-10-11-11-32-1-17 7-23Z" />
+                  <path d="M462 216q13 10 15 37l-2 17q-13-11-17-31-4-16 4-23Z" />
+                </g>
+                <g fill="#fbeece"><ellipse cx="318" cy="259" rx="3.9" ry="4.6" opacity=".85" /><ellipse cx="467" cy="225" rx="3.5" ry="4.2" opacity=".88" /><circle cx="323" cy="266" r="1.4" opacity=".7" /><circle cx="472" cy="232" r="1.3" opacity=".7" /></g>
+              </g>
+              <g id="blink" fill="#0b0e10">
+                <path d="M263 234h99v88h-99zm168-34h86v91h-86z" />
+                <path d="M269 287q43 26 85-5m82-23q41 12 72-23" fill="none" stroke="#414346" stroke-width="2" />
+              </g>
+            </g>
+          </svg>
+    </div>
+    <div class="hero-text">
+      <p class="eyebrow">✧ A portfolio after dark</p>
+      <h1>Step into<br><em>the strange.</em></h1>
+      <svg class="flourish" viewBox="0 0 300 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M8 24C2 10 26 6 24 20c-2 10 -18 6 -12 -1C30 38 100 34 150 20s90-22 112-10c14 8 0 24-14 16S248 2 292 16M150 20C128 2 100 8 112 20s28 2 38 0c22-18 50-12 38 0s-28 2-38 0"/></svg>
+      <p class="lede">A collection of curious creations, little experiments, and other things that go bump in the browser.</p>
+      <a class="btn" href="#about">Follow the familiar ↓</a>
+    </div>
+  </div>
+
+  <section class="card" id="about">
+    <figure class="flip" id="flip" tabindex="0" aria-label="The Magician card. Turns over to show Wanni’s photo.">
+      <div class="inner">
+        <div class="frame front"><img src="magicians.webp" alt="The Magician tarot card"></div>
+        <div class="frame back"><img src="profile.jpg" alt="Wanni posing beside a superhero statue"></div>
+      </div>
+      <figcaption>The Magician</figcaption>
+    </figure>
+    <article>
+      <h2>About Me</h2><svg class="flourish" viewBox="0 0 300 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M8 24C2 10 26 6 24 20c-2 10 -18 6 -12 -1C30 38 100 34 150 20s90-22 112-10c14 8 0 24-14 16S248 2 292 16M150 20C128 2 100 8 112 20s28 2 38 0c22-18 50-12 38 0s-28 2-38 0"/></svg>
+      <p>I’m Wanni, a cognitive science graduate who loves turning odd ideas into websites. I’m happiest making little worlds you can click, explore and get a bit lost in.</p>
+    </article>
+  </section>
+
+  <section class="card" id="works">
+    <figure><div class="frame"><img src="wheel.webp" alt="Wheel of Fortune tarot card"></div><figcaption>Wheel of Fortune</figcaption></figure>
+    <article><h2>All Works</h2><svg class="flourish" viewBox="0 0 300 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M8 24C2 10 26 6 24 20c-2 10 -18 6 -12 -1C30 38 100 34 150 20s90-22 112-10c14 8 0 24-14 16S248 2 292 16M150 20C128 2 100 8 112 20s28 2 38 0c22-18 50-12 38 0s-28 2-38 0"/></svg><ul class="tags" id="all"></ul></article>
+  </section>
+
+  <section class="card" id="contact">
+    <figure><div class="frame"><img src="hermit.webp" alt="The Hermit tarot card"></div><figcaption>The Hermit</figcaption></figure>
+    <article>
+      <h2>Contacts</h2><svg class="flourish" viewBox="0 0 300 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M8 24C2 10 26 6 24 20c-2 10 -18 6 -12 -1C30 38 100 34 150 20s90-22 112-10c14 8 0 24-14 16S248 2 292 16M150 20C128 2 100 8 112 20s28 2 38 0c22-18 50-12 38 0s-28 2-38 0"/></svg>
+      <p>Have an idea for something strange? I’d love to hear it.</p>
+      <div class="contacts">
+        <a class="btn" href="https://wa.me/wanichester?s=p" target="_blank" rel="noreferrer">WhatsApp me</a>
+        <a class="btn" href="mailto:syafawanniazmi@gmail.com">Email me</a>
+        <a class="btn" href="tel:+601123112125">Call +60 11 2311 2125</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="card" id="more">
+    <figure><div class="frame"><img src="fool.webp" alt="The Fool tarot card"></div><figcaption>The Fool</figcaption></figure>
+    <article>
+      <h2>Other Works</h2><svg class="flourish" viewBox="0 0 300 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M8 24C2 10 26 6 24 20c-2 10 -18 6 -12 -1C30 38 100 34 150 20s90-22 112-10c14 8 0 24-14 16S248 2 292 16M150 20C128 2 100 8 112 20s28 2 38 0c22-18 50-12 38 0s-28 2-38 0"/></svg>
+      <ul class="tags"><li><a class="tag" href="https://www.tiktok.com/@simplylovelystore" target="_blank" rel="noreferrer">TikTok affiliate videos</a></li>
+      <li><a class="tag" href="https://www.instagram.com/tv/CV-ZJN4jHlY/" target="_blank" rel="noreferrer">Instagram edits</a></li></ul>
+    </article>
+  </section>
+
+  <section id="try">
+    <h2>Try Me</h2>
+    <div class="book" id="book">
+      <div class="pages">
+        <div id="list"></div>
+        <div>
+          <h3 id="name"></h3>
+          <p><a id="ext" target="_blank" rel="noreferrer">Open in a new tab</a></p>
+          <iframe id="live" title="Live project preview" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+        </div>
+      </div>
+      <div class="cover" aria-hidden="true"><b>The Grimoire</b>✦ ☾ ✦</div>
+    </div>
+  </section>
+  <section id="finale" aria-label="A black cat among the stars"><p id="bye">Until the next full moon ☾</p></section>
+</main>
+
+<footer>© 2026 Wanichester. All rights reserved.</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+/* Projects and grimoire */
+const projects = [
+  ['Paper Dollhouse', 'paper-dollhouse/'], ['Padawan Chocolate', 'padawan-chocolate/'],
+  ['Matryoshka', 'matryoshka/'], ['Knight', 'Knight/'], ['Search Bob', 'search-bob/'],
+  ['Coquette Unscrambler', 'coquette-unscrambler/'], ['Raon', 'raon/'], ['Lumon', 'lumon/index.html'], ['GBA CompTIA', 'gba-comptia/']
+].map(([name, path]) => ({ name, url: 'https://wanichester96.github.io/' + path }));
+
+let current = 0, opened = false;
+function pick(i) {
+  current = i;
+  const { name, url } = projects[i];
+  $('name').textContent = name;
+  $('ext').href = url;
+  if (opened) $('live').src = url;
+  [...$('list').children].forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+}
+projects.forEach(({ name, url }, i) => {
+  $('all').insertAdjacentHTML('beforeend', `<li><a class="tag" href="${url}" target="_blank" rel="noreferrer">${name}</a></li>`);
+  const button = document.createElement('button');
+  button.textContent = name;
+  button.onclick = () => pick(i);
+  $('list').append(button);
+});
+pick(0);
+
+new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting || opened) return;
+  opened = true;
+  $('book').classList.add('open');
+  pick(current);
+}, { threshold: .3 }).observe($('book'));
+
+const reveal = new IntersectionObserver(entries =>
+  entries.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), { threshold: .3 });
+document.querySelectorAll('section.card').forEach(s => reveal.observe(s));
+
+/* Pointer */
+let mx = innerWidth / 2, my = innerHeight / 2, movedAt = -1e4;
+function point(e) { mx = e.clientX; my = e.clientY; movedAt = performance.now(); }
+addEventListener('pointermove', point);
+addEventListener('pointerdown', point);
+
+/* Tarot flip: mouse nearby, tap or keyboard */
+const flip = $('flip');
+let tapped = false, mouse = false;
+addEventListener('pointermove', e => mouse = e.pointerType === 'mouse');
+flip.addEventListener('click', () => { tapped = !tapped; });
+function updateFlip() {
+  const r = flip.getBoundingClientRect();
+  const turned = r.top + r.height / 2 < innerHeight * .52; // turns as you scroll into About
+  flip.classList.toggle('over', turned !== tapped || flip.matches(':focus-visible'));
+}
+
+/* Snow */
+const canvas = $('snow'), ctx = canvas.getContext('2d');
+let flakes = [];
+function resize() {
+  const dpr = Math.min(devicePixelRatio || 1, 2); // draw at screen resolution so stars stay sharp
+  canvas.width = innerWidth * dpr;
+  canvas.height = innerHeight * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  flakes = Array.from({ length: innerWidth < 700 ? 45 : 90 }, () =>
+    ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: Math.random() * 1.2 + .4, p: Math.random() * 7 }));
+}
+addEventListener('resize', resize);
+resize();
+function snow(t) {
+  const W = innerWidth, H = innerHeight;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#fff6dc';
+  for (const f of flakes) {
+    ctx.globalAlpha = .5 + .4 * Math.sin(t / 700 + f.p);
+    ctx.beginPath();
+    ctx.arc((f.x + Math.sin(t / 2000 + f.p) * 20 + W) % W, (f.y + t * f.r * .012) % H, f.r, 0, 7);
+    ctx.fill();
+  }
+  if (!calm) warp();
+}
+/* Stars rush outwards in the gaps between sections */
+let gap = 0;
+function warp() {
+  if (gap < .02) return;
+  const W = innerWidth, H = innerHeight, max = Math.hypot(W, H) / 2;
+  for (let i = 0; i < 90; i++) {
+    const a = i * 2.4, k = (i * .137 + scrollY / H) % 1, d = k * k * max, r = 1 + k * 7;
+    const x = W / 2 + Math.cos(a) * d, y = H / 2 + Math.sin(a) * d;
+    ctx.globalAlpha = gap * k;
+    ctx.beginPath();
+    for (let j = 0; j < 8; j++) {
+      const q = j * Math.PI / 4, n = j % 2 ? r * .3 : r * (1 + gap);
+      ctx.lineTo(x + Math.cos(q) * n, y + Math.sin(q) * n);
+    }
+    ctx.fill();
+  }
+}
+
+/* Hero cat: eyes and head follow the cursor */
+const familiar = $('familiar'), pupils = $('pupils');
+let lookX = 0, lookY = 0;
+function heroCat(t) {
+  if (calm || scrollY > innerHeight) return;
+  const box = familiar.getBoundingClientRect(), resting = t - movedAt > 1500;
+  const aimX = resting ? Math.sin(t / 1320) * .35 : clamp((mx - box.left - box.width * .5) / (box.width * .45), -1, 1);
+  const aimY = resting ? Math.cos(t / 1830) * .28 : clamp((my - box.top - box.height * .5) / (box.height * .45), -1, 1);
+  lookX += (aimX - lookX) * .08;
+  lookY += (aimY - lookY) * .08;
+  familiar.style.transform = `translate(${lookX * 9}px, ${lookY * 7}px) rotate(${lookX * 2}deg)`;
+  pupils.setAttribute('transform', `translate(${lookX * 8} ${lookY * 5})`);
+}
+
+/* Mini clay cat: walks after the cursor, sits when it arrives */
+const pet = $('pet');
+let px = -150, py = innerHeight - 150, facing = 1;
+function miniCat() {
+  const active = scrollY > innerHeight * .5;
+  pet.classList.toggle('show', active);
+  if (!active) return;
+  const size = pet.offsetWidth;
+  const tx = clamp(mx - size / 2 - facing * size * .7, 0, innerWidth - size);
+  const ty = clamp(my - size * .35, 0, innerHeight - size);
+  const dx = tx - px, dy = ty - py, dist = Math.hypot(dx, dy);
+  if (dist > 6) {
+    const step = calm ? dist : Math.min(dist * .08, 11);
+    px += dx / dist * step;
+    py += dy / dist * step;
+    if (Math.abs(dx) > 30) facing = Math.sign(dx);
+  }
+  pet.classList.toggle('moving', dist > 14 && !calm);
+  pet.style.transform = `translate(${px}px, ${py}px) scaleX(${facing})`;
+}
+
+/* Scroll journey: scrub the videos, magnify sections in and out */
+const acts = [...document.querySelectorAll('section.card, #try')], hero = document.querySelector('.hero');
+const v1 = $('v1'), v2 = $('v2'), finale = $('finale');
+function scrub(v, p) {
+  if (!v.duration || v.seeking) return;
+  const want = p * (v.duration - .05), next = v.currentTime + (want - v.currentTime) * .2;
+  if (Math.abs(want - v.currentTime) > .03) v.currentTime = next;
+}
+function journey() {
+  const H = innerHeight, end = finale.offsetTop - H;
+  const last = clamp((scrollY - end) / H, 0, 1);
+  const through = clamp((scrollY - end) / (finale.offsetHeight), 0, 1);
+  const left = clamp(scrollY / (H * .7), 0, 1);
+  v1.style.opacity = v1.readyState > 1 ? left * (1 - last) : 0;
+  v2.style.opacity = v2.readyState > 1 ? last : 0;
+  $('bye').style.opacity = clamp((through - .5) * 4, 0, 1);
+  if (calm) return;
+  hero.style.opacity = 1 - left;
+  hero.style.scale = 1 + left * .25;
+  scrub(v1, clamp(scrollY / Math.max(end, 1), 0, 1));
+  scrub(v2, through);
+  gap = 1;
+  for (const s of acts) {
+    const top = s.offsetTop - scrollY, bottom = top + s.offsetHeight;
+    const coming = clamp((top - H * .2) / (H * .65), 0, 1);
+    const going = clamp((H * .8 - bottom) / (H * .65), 0, 1);
+    const seen = (1 - coming) * (1 - going);
+    s.style.opacity = seen;
+    s.style.scale = 1 - coming * .45 + going * .8;
+    s.style.pointerEvents = seen < .3 ? 'none' : '';
+    gap = Math.min(gap, 1 - seen);
+  }
+  gap *= left * (1 - last);
+}
+/* Phones only let us seek a video after it has been played once */
+addEventListener('pointerdown', () => [v1, v2].forEach(v => v.play().then(() => v.pause()).catch(() => {})), { once: true });
+
+function tick(t) {
+  journey();
+  snow(calm ? 0 : t);
+  heroCat(t);
+  miniCat();
+  updateFlip();
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+/* Loading page: play the intro, then lift the veil */
+const intro = $('intro');
+const finish = () => $('load').classList.add('done');
+intro.onended = intro.onerror = finish;
+$('load').onclick = finish;
+if (calm || location.hash) finish();
+else intro.play().catch(() => setTimeout(finish, 2000));
+setTimeout(finish, 6000);
+</script>
+</body>
+</html>
