@@ -6,7 +6,7 @@
 <title>Wanichester: a portfolio after dark</title>
 <link rel="icon" href="favicon.png">
 <meta name="claude:search" content="A celestial claymation and tarot portfolio. A mini clay cat follows your cursor, tarot cards introduce each section, and a spellbook previews web projects live.">
-<link href="https://fonts.googleapis.com/css2?family=Elsie+Swash+Caps:wght@400;900&family=Viaoda+Libre&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Elsie+Swash+Caps:wght@400;900&family=Viaoda+Libre&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@200;400&display=swap&display=swap" rel="stylesheet">
 <style>
 :root { color-scheme: dark; --ink: #0b1530; --bone: #eadfc4; --gold: #d9b56f; }
 * { box-sizing: border-box; }
@@ -67,62 +67,59 @@ nav a:hover { color: var(--gold); }
 @keyframes step { 25% { translate: 0 -9px; rotate: -4deg; } 75% { translate: 0 -9px; rotate: 4deg; } }
 @keyframes breathe { 50% { scale: 1.03 .97; } }
 
-/* Sections */
-section[id] { scroll-margin-top: 1rem; }
-section.card { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4vw; max-width: 1100px; margin: auto; padding: 4rem 6vw; }
-section.card:nth-of-type(even) figure { order: 2; }
-article { background: #0b1530d9; border: 1px solid #d9b56f66; border-radius: 14px; padding: 1.5rem 2rem; }
-ul { padding: 0; list-style: none; }
-.tags { display: flex; flex-wrap: wrap; gap: .8rem; }
-.tag::before { content: "✦ "; color: var(--gold); }
-
-/* Tarot cards */
-figure { margin: 0 auto; width: min(100%, 290px); opacity: 0; translate: -40px 40px; transition: opacity .7s, translate .7s; }
-section.card.in figure { opacity: 1; translate: 0; }
-.frame { border: 2px solid var(--gold); border-radius: 14px; padding: 8px; background: #141013; box-shadow: 0 30px 60px #000a; }
-.frame img { width: 100%; display: block; border-radius: 8px; }
-figcaption { text-align: center; font: 1.6rem 'Elsie Swash Caps', serif; color: var(--gold); text-shadow: 0 2px 8px #000; }
-
-/* About card flips to profile photo */
-.flip { perspective: 1200px; cursor: pointer; }
-.flip .inner { position: relative; transform-style: preserve-3d; transition: transform .8s; }
-.flip.over .inner { transform: rotateY(180deg); }
-.flip .frame { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.flip .front img, .flip .back img { aspect-ratio: 2 / 3; object-fit: cover; }
-.flip .back { position: absolute; inset: 0; transform: rotateY(180deg); }
-
-/* Grimoire */
-#try { padding: 8vh 4vw 25vh; text-align: center; }
-#try > h2 { text-shadow: 0 3px 16px #000; }
-.book { max-width: 1000px; margin: auto; position: relative; perspective: 1800px; text-align: left; }
-.pages { display: grid; grid-template-columns: 1fr 1.7fr; background: #d9bf8c; color: #24170f; border: 12px solid #2b1520; border-radius: 8px 18px 18px 8px; box-shadow: 0 40px 80px #000a; }
-.pages > div { padding: 1.5rem; min-width: 0; }
-.pages > div:first-child { border-right: 3px double #6b4a2a; }
-.pages button { display: block; width: 100%; text-align: left; font: inherit; background: none; color: inherit; border: 0; border-bottom: 1px solid #8a6a45; padding: .4em; cursor: pointer; }
-.pages button[aria-pressed="true"] { background: #2b1520; color: var(--bone); }
-.pages a { color: #4a1f30; }
-iframe { width: 100%; height: 430px; border: 1px solid #6b4a2a; background: #fff; }
-.cover { position: absolute; inset: 0; background: radial-gradient(#4a2337, #1c0c16); border: 3px double var(--gold); border-radius: 8px 18px 18px 8px; display: grid; place-content: center; text-align: center; color: var(--gold); transform-origin: left; backface-visibility: hidden; transition: transform 1.6s, opacity .5s 1.1s; }
-.cover b { font: 400 3.5rem 'Elsie Swash Caps', serif; }
-.open .cover { transform: rotateY(-120deg); opacity: 0; pointer-events: none; }
-footer { text-align: center; padding: 2rem; background: #0b1530e6; }
-
-/* Scroll journey */
+/* Scenes: --p runs 0 to 1 as you scroll through each one */
 .sky { position: fixed; inset: 0; z-index: -2; width: 100%; height: 100lvh; object-fit: cover; opacity: 0; pointer-events: none; }
-section.card, #try { min-height: 140vh; transform-origin: 50% 50%; }
-#try { display: grid; align-content: center; padding-block: 8vh; }
-#finale { height: 260vh; }
-#finale p { position: sticky; top: 82vh; margin: 0; text-align: center; font: 2.4rem 'Elsie Swash Caps', serif; color: var(--gold); text-shadow: 0 3px 16px #000; opacity: 0; }
+section[id] { position: relative; --p: 0; }
+#top-gap { height: 90vh; }
+#veil { position: fixed; inset: 0; z-index: 8; pointer-events: none; opacity: 0; }
+.stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-content: center; justify-items: center; padding: 1rem; text-align: center; }
+.art { position: absolute; inset: 0; z-index: -1; background: center / cover no-repeat; scale: calc(1.18 - var(--p) * .16); translate: 0 calc(var(--p) * -3%); }
+.rise { opacity: calc(var(--p) * 5 + .15); translate: 0 calc((1 - min(var(--p) * 3, 1)) * 50px); }
+footer, #finale { position: relative; }
 
-/* Links drift like stars */
-.tags { gap: 1rem .8rem; padding-block: .8rem; }
-.tags li { animation: drift 6s ease-in-out infinite; }
-.tags li:nth-child(2n) { animation-duration: 7.5s; animation-delay: -2s; }
-.tags li:nth-child(3n) { animation-duration: 9s; animation-delay: -5s; translate: 0 14px; }
-.tags:hover li, .tags:focus-within li { animation-play-state: paused; }
-@keyframes drift { 25% { transform: translate(7px,-12px) rotate(2deg); } 50% { transform: translate(-3px,-4px); } 75% { transform: translate(-8px,9px) rotate(-2deg); } }
+/* Regency */
+#about { height: 240vh; background: #d8d5cf; color: #3f4438; font-family: 'Cormorant Garamond', serif; }
+#about .art { background-image: url("https://d8j0ntlcm91z4.cloudfront.net/user_3NhToTfLSsdV0wcH5ftIoeP9eqS/hf_20261228_024639_45902768-f6ff-499f-8efc-229856fa35e4.png"); }
+#about h2 { font: 400 clamp(3.5rem, 9vw, 7rem)/1 'Pinyon Script', cursive; color: #fffaf0; text-shadow: 0 2px 18px #3f4438, 0 0 4px #737a6b; }
+.oval { width: min(260px, 27svh); aspect-ratio: 3/4; padding: 12px; border-radius: 50%; background: #fbf6ea; outline: 9px dotted #fbf6ea; outline-offset: -2px; box-shadow: 0 20px 50px #0006; rotate: calc((var(--p) - .5) * 8deg); }
+.oval img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 3px double #c3b499; }
+.note { max-width: 560px; margin-top: 1.5rem; padding: 1rem 2rem; background: #f3ecdcee; border: 3px double #737a6b; border-top-color: #c69a92; opacity: calc((var(--p) - .12) * 5); translate: 0 calc((1 - min(var(--p) * 2.5, 1)) * 70px); }
 
+/* Old master gallery */
+#works { min-height: 130vh; display: grid; align-content: center; justify-items: center; gap: 1.2rem; padding: 12vh 4vw; overflow: hidden; isolation: isolate; background: #0a0705; text-align: center; font-family: 'Cormorant Garamond', serif; }
+#works .art { background-image: linear-gradient(#0a0705aa, #0a070566, #0a0705ee), url("https://d8j0ntlcm91z4.cloudfront.net/user_3NhToTfLSsdV0wcH5ftIoeP9eqS/hf_20261228_024640_c43ac161-9f90-42ce-b6c7-acb02db48b14.png"); }
+#works h2 { font: 400 clamp(3rem, 7vw, 5.5rem)/1 'Cormorant Garamond', serif; color: #eadfc4; margin: 0; }
+.ring { position: relative; width: min(88vw, 540px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 10px ridge #b8934f; box-shadow: 0 0 0 2px #e9cd8c, 0 0 80px #d9a44155, inset 0 0 60px #000; background: #17100a; rotate: calc((1 - min(var(--p) * 2.4, 1)) * -25deg); scale: calc(.75 + min(var(--p) * 2.4, 1) * .25); }
+.ring button { position: absolute; inset: 0; width: 100%; border: 0; background: radial-gradient(#4a3520, #140d08); color: #eadfc4; font: italic 2rem 'Cormorant Garamond', serif; cursor: pointer; padding: 2rem; }
+.ring button span { display: block; font-size: 1.1rem; opacity: .8; }
+.ring iframe { position: absolute; top: 0; left: 0; width: 200%; height: 200%; scale: .5; transform-origin: 0 0; border: 0; background: #fff; }
+.switch { display: flex; gap: .6rem; align-items: center; cursor: pointer; }
+.switch input { width: 1.3rem; height: 1.3rem; accent-color: #b8934f; }
+.tags { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; max-width: 760px; margin: 0; padding: 0; list-style: none; }
+.tags .tag { font: 1.1rem 'Cormorant Garamond', serif; cursor: pointer; }
+.tag[aria-pressed="true"] { background: #b8934f; color: #140d08; text-shadow: none; }
 
+/* Floating glass */
+#other { min-height: 130vh; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3rem; padding: 14vh 5vw; overflow: hidden; background: linear-gradient(160deg, #fff, #e8eefc 50%, #f6ecff); color: #1d2340; font-family: 'Outfit', sans-serif; font-weight: 200; }
+#other h2 { font: 200 clamp(3rem, 8vw, 6rem) 'Outfit', sans-serif; letter-spacing: -.03em; margin: 0; }
+#other::before, #other::after { content: ""; position: absolute; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff, #9fc4ff 40%, #c7a6ff); filter: blur(6px); left: 4%; top: calc(70% - var(--p) * 60%); }
+#other::after { left: auto; right: 3%; width: 220px; height: 220px; top: calc(10% + var(--p) * 60%); }
+.panes { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; perspective: 1000px; }
+.pane { width: min(84vw, 330px); padding: 3rem 2rem; border-radius: 28px; border: 1px solid #fff; background: #ffffff55; backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6); box-shadow: 0 30px 60px #5566aa33, inset 0 1px 0 #fff; color: inherit; text-decoration: none; font-size: 1.7rem; transform: translateY(calc((.5 - var(--p)) * 140px)) rotateY(calc((.5 - var(--p)) * 30deg)); }
+.pane + .pane { transform: translateY(calc((.5 - var(--p)) * 280px)) rotateY(calc((var(--p) - .5) * 30deg)); }
+.pane small { display: block; margin-top: 1rem; font-size: 1rem; }
+
+/* Fairytale */
+#contact { height: 220vh; background: #2c3a22; font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; }
+#contact .art { background-image: url("https://d8j0ntlcm91z4.cloudfront.net/user_3NhToTfLSsdV0wcH5ftIoeP9eqS/hf_20261228_024719_74a7c96a-8fd3-4ca7-999f-6b4567ee53b1.png"); }
+.door { max-width: 560px; padding: 3.5rem 2rem 1.5rem; border-radius: 280px 280px 24px 24px; background: #2f2113e8; border: 8px solid #8a5a2b; box-shadow: 0 0 0 3px #d9b56f, 0 0 70px #ffc86b66; }
+.door h2 { font-size: clamp(2.6rem, 6vw, 4rem); color: #f3d99b; }
+.door .contacts { justify-content: center; }
+
+/* Back to the night */
+#finale { height: 220vh; }
+#finale .hero { width: min(90vw, 1400px); margin: 0; min-height: 78svh; opacity: calc(var(--p) * 3); scale: calc(.85 + min(var(--p) * 2, 1) * .15); text-align: left; }
+#finale .hero img.cat { position: absolute; z-index: -1; right: -4%; bottom: -5%; width: 76%; mask: radial-gradient(ellipse 70% 73% at 52% 39%, #000 60%, #0000 96%); -webkit-mask: radial-gradient(ellipse 70% 73% at 52% 39%, #000 60%, #0000 96%); }
 /* Glass buttons */
 .btn, .tag { display: inline-block; border: 1px solid #fff4d866; border-radius: 999px; background: linear-gradient(135deg, #ffffff2e, #ffffff0a 55%, #d9b56f26); -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5); box-shadow: inset 0 1px 0 #ffffff73, 0 8px 24px #0006; color: #fff4d8; text-decoration: none; text-shadow: 0 1px 3px #0009; transition: translate .2s, background .2s, box-shadow .2s; }
 .btn { padding: .65rem 1.4rem; font-size: 1rem; }
@@ -134,6 +131,8 @@ section.card, #try { min-height: 140vh; transform-origin: 50% 50%; }
 .flourish { display: block; width: min(100%, 300px); margin: -.2rem 0 .6rem; color: var(--gold); }
 
 @media (max-width: 700px) {
+  #finale .hero img.cat { right: -13%; top: 3%; bottom: auto; width: 125%; }
+  .note { padding: .7rem 1rem; font-size: 1rem; }
   nav { order: 3; width: 100%; gap: 0 1.2rem; }
   .hero { margin: 0 12px; min-height: 680px; align-items: flex-end; padding: 3rem 2rem; }
   #familiar { right: -13%; top: 3%; bottom: auto; width: 125%; }
@@ -164,8 +163,8 @@ section.card, #try { min-height: 140vh; transform-origin: 50% 50%; }
 
 <header class="top">
   <a class="brand" href="#">✧ Wanichester</a>
-  <nav aria-label="Sections"><a href="#about">About Me</a><a href="#works">All Works</a><a href="#contact">Contacts</a><a href="#more">Other Works</a></nav>
-  <a class="btn" href="#try">✦ Try Me</a>
+  <nav aria-label="Sections"><a href="#about">About Me</a><a href="#works">All Works</a><a href="#other">Other Works</a><a href="#contact">Contacts</a></nav>
+  <a class="btn" href="#works">✦ Try Me</a>
 </header>
 
 <main>
@@ -201,62 +200,48 @@ section.card, #try { min-height: 140vh; transform-origin: 50% 50%; }
     </div>
   </div>
 
-  <section class="card" id="about">
-    <figure class="flip" id="flip" tabindex="0" aria-label="The Magician card. Turns over to show Wanni’s photo.">
-      <div class="inner">
-        <div class="frame front"><img src="magicians.webp" alt="The Magician tarot card"></div>
-        <div class="frame back"><img src="profile.jpg" alt="Wanni posing beside a superhero statue"></div>
-      </div>
-      <figcaption>The Magician</figcaption>
-    </figure>
-    <article>
-      <h2>About Me</h2><svg class="flourish" viewBox="0 0 300 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M8 24C2 10 26 6 24 20c-2 10 -18 6 -12 -1C30 38 100 34 150 20s90-22 112-10c14 8 0 24-14 16S248 2 292 16M150 20C128 2 100 8 112 20s28 2 38 0c22-18 50-12 38 0s-28 2-38 0"/></svg>
-      <p>I’m Wanni, a cognitive science graduate who loves turning odd ideas into websites. I’m happiest making little worlds you can click, explore and get a bit lost in.</p>
-    </article>
+  <div id="top-gap"></div>
+  <section id="about"><div class="stage"><div class="art"></div>
+    <h2 class="rise">About Me</h2>
+    <div class="oval rise"><img src="profile.jpg" alt="Wanni posing beside a superhero statue"></div>
+    <div class="note"><p>I’m Wanni, a cognitive science graduate who loves turning odd ideas into websites. I’m happiest making little worlds you can click, explore and get a bit lost in.</p></div>
+  </div></section>
+
+  <section id="works"><div class="art"></div>
+    <h2>All Works</h2>
+    <label class="switch"><input type="checkbox" id="auto" checked> Try websites inside the frame</label>
+    <div class="ring" id="ring"></div>
+    <a class="btn" id="ext" target="_blank" rel="noreferrer">Open full website</a>
+    <ul class="tags" id="list"></ul>
   </section>
 
-  <section class="card" id="works">
-    <figure><div class="frame"><img src="wheel.webp" alt="Wheel of Fortune tarot card"></div><figcaption>Wheel of Fortune</figcaption></figure>
-    <article><h2>All Works</h2><svg class="flourish" viewBox="0 0 300 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M8 24C2 10 26 6 24 20c-2 10 -18 6 -12 -1C30 38 100 34 150 20s90-22 112-10c14 8 0 24-14 16S248 2 292 16M150 20C128 2 100 8 112 20s28 2 38 0c22-18 50-12 38 0s-28 2-38 0"/></svg><ul class="tags" id="all"></ul></article>
+  <section id="other">
+    <h2>Other Works</h2>
+    <div class="panes">
+      <a class="pane" href="https://www.tiktok.com/@simplylovelystore" target="_blank" rel="noreferrer">TikTok<small>Affiliate videos</small></a>
+      <a class="pane" href="https://www.instagram.com/tv/CV-ZJN4jHlY/" target="_blank" rel="noreferrer">Instagram<small>Edits</small></a>
+    </div>
   </section>
 
-  <section class="card" id="contact">
-    <figure><div class="frame"><img src="hermit.webp" alt="The Hermit tarot card"></div><figcaption>The Hermit</figcaption></figure>
-    <article>
-      <h2>Contacts</h2><svg class="flourish" viewBox="0 0 300 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M8 24C2 10 26 6 24 20c-2 10 -18 6 -12 -1C30 38 100 34 150 20s90-22 112-10c14 8 0 24-14 16S248 2 292 16M150 20C128 2 100 8 112 20s28 2 38 0c22-18 50-12 38 0s-28 2-38 0"/></svg>
-      <p>Have an idea for something strange? I’d love to hear it.</p>
+  <section id="contact"><div class="stage"><div class="art"></div>
+    <div class="door rise">
+      <h2>Contact Me</h2>
+      <p>Knock on the round door. I’d love to hear your idea.</p>
       <div class="contacts">
         <a class="btn" href="https://wa.me/wanichester?s=p" target="_blank" rel="noreferrer">WhatsApp me</a>
         <a class="btn" href="mailto:syafawanniazmi@gmail.com">Email me</a>
         <a class="btn" href="tel:+601123112125">Call +60 11 2311 2125</a>
       </div>
-    </article>
-  </section>
-
-  <section class="card" id="more">
-    <figure><div class="frame"><img src="fool.webp" alt="The Fool tarot card"></div><figcaption>The Fool</figcaption></figure>
-    <article>
-      <h2>Other Works</h2><svg class="flourish" viewBox="0 0 300 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M8 24C2 10 26 6 24 20c-2 10 -18 6 -12 -1C30 38 100 34 150 20s90-22 112-10c14 8 0 24-14 16S248 2 292 16M150 20C128 2 100 8 112 20s28 2 38 0c22-18 50-12 38 0s-28 2-38 0"/></svg>
-      <ul class="tags"><li><a class="tag" href="https://www.tiktok.com/@simplylovelystore" target="_blank" rel="noreferrer">TikTok affiliate videos</a></li>
-      <li><a class="tag" href="https://www.instagram.com/tv/CV-ZJN4jHlY/" target="_blank" rel="noreferrer">Instagram edits</a></li></ul>
-    </article>
-  </section>
-
-  <section id="try">
-    <h2>Try Me</h2>
-    <div class="book" id="book">
-      <div class="pages">
-        <div id="list"></div>
-        <div>
-          <h3 id="name"></h3>
-          <p><a id="ext" target="_blank" rel="noreferrer">Open in a new tab</a></p>
-          <iframe id="live" title="Live project preview" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
-        </div>
-      </div>
-      <div class="cover" aria-hidden="true"><b>The Grimoire</b>✦ ☾ ✦</div>
     </div>
-  </section>
-  <section id="finale" aria-label="A black cat among the stars"><p id="bye">Until the next full moon ☾</p></section>
+  </div></section>
+
+  <section id="finale" aria-label="The black cat under the moon"><div class="stage">
+    <div class="hero">
+      <img class="cat" src="familiar.webp" alt="The black clay cat">
+      <div class="hero-text"><h1>Until the<br><em>next moon.</em></h1><a class="btn" href="#">Back to the top ↑</a></div>
+    </div>
+  </div></section>
+  <div id="veil" aria-hidden="true"></div>
 </main>
 
 <footer>© 2026 Wanichester. All rights reserved.</footer>
@@ -273,51 +258,41 @@ const projects = [
   ['Coquette Unscrambler', 'coquette-unscrambler/'], ['Raon', 'raon/'], ['Lumon', 'lumon/index.html'], ['GBA CompTIA', 'gba-comptia/']
 ].map(([name, path]) => ({ name, url: 'https://wanichester96.github.io/' + path }));
 
-let current = 0, opened = false;
-function pick(i) {
+/* Circular frame: pick a work, look inside if the switch is on */
+let current = 0;
+function pick(i, look) {
   current = i;
   const { name, url } = projects[i];
-  $('name').textContent = name;
   $('ext').href = url;
-  if (opened) $('live').src = url;
-  [...$('list').children].forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+  [...document.querySelectorAll('#list button')].forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+  const ring = $('ring');
+  ring.textContent = '';
+  if (look && $('auto').checked) {
+    const frame = document.createElement('iframe');
+    frame.src = url; frame.title = name + ' live preview';
+    frame.sandbox = 'allow-scripts allow-same-origin allow-forms allow-popups';
+    ring.append(frame);
+  } else {
+    const face = document.createElement('button');
+    face.textContent = name;
+    face.insertAdjacentHTML('beforeend', `<span>${$('auto').checked ? 'Tap to look inside' : 'Preview is off. Use the button below to visit.'}</span>`);
+    face.onclick = () => pick(i, true);
+    ring.append(face);
+  }
 }
-projects.forEach(({ name, url }, i) => {
-  $('all').insertAdjacentHTML('beforeend', `<li><a class="tag" href="${url}" target="_blank" rel="noreferrer">${name}</a></li>`);
-  const button = document.createElement('button');
-  button.textContent = name;
-  button.onclick = () => pick(i);
-  $('list').append(button);
+projects.forEach(({ name }, i) => {
+  const li = document.createElement('li'), b = document.createElement('button');
+  b.className = 'tag'; b.textContent = name; b.onclick = () => pick(i, true);
+  li.append(b); $('list').append(li);
 });
-pick(0);
-
-new IntersectionObserver(([entry]) => {
-  if (!entry.isIntersecting || opened) return;
-  opened = true;
-  $('book').classList.add('open');
-  pick(current);
-}, { threshold: .3 }).observe($('book'));
-
-const reveal = new IntersectionObserver(entries =>
-  entries.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), { threshold: .3 });
-document.querySelectorAll('section.card').forEach(s => reveal.observe(s));
+$('auto').onchange = () => pick(current, false);
+pick(0, false);
 
 /* Pointer */
 let mx = innerWidth / 2, my = innerHeight / 2, movedAt = -1e4;
 function point(e) { mx = e.clientX; my = e.clientY; movedAt = performance.now(); }
 addEventListener('pointermove', point);
 addEventListener('pointerdown', point);
-
-/* Tarot flip: mouse nearby, tap or keyboard */
-const flip = $('flip');
-let tapped = false, mouse = false;
-addEventListener('pointermove', e => mouse = e.pointerType === 'mouse');
-flip.addEventListener('click', () => { tapped = !tapped; });
-function updateFlip() {
-  const r = flip.getBoundingClientRect();
-  const turned = r.top + r.height / 2 < innerHeight * .52; // turns as you scroll into About
-  flip.classList.toggle('over', turned !== tapped || flip.matches(':focus-visible'));
-}
 
 /* Snow */
 const canvas = $('snow'), ctx = canvas.getContext('2d');
@@ -344,8 +319,7 @@ function snow(t) {
   }
   if (!calm) warp();
 }
-/* Stars rush outwards in the gaps between sections */
-let gap = 0;
+/* Stars rush outwards */
 function warp() {
   if (gap < .02) return;
   const W = innerWidth, H = innerHeight, max = Math.hypot(W, H) / 2;
@@ -397,40 +371,41 @@ function miniCat() {
   pet.style.transform = `translate(${px}px, ${py}px) scaleX(${facing})`;
 }
 
-/* Scroll journey: scrub the videos, magnify sections in and out */
-const acts = [...document.querySelectorAll('section.card, #try')], hero = document.querySelector('.hero');
-const v1 = $('v1'), v2 = $('v2'), finale = $('finale');
+/* Scroll journey: everything eases toward the scroll position */
+const hero = document.querySelector('.hero'), v1 = $('v1'), v2 = $('v2'), veil = $('veil');
+const scenes = ['about', 'works', 'other', 'contact', 'finale'].map(id => ({ el: $(id), p: 0, veil: { about: '#fff', works: '#000', other: '#fff', contact: '#fff6e3', finale: '#000' }[id] }));
+let gap = 0, eased = 0;
 function scrub(v, p) {
   if (!v.duration || v.seeking) return;
-  const want = p * (v.duration - .05), next = v.currentTime + (want - v.currentTime) * .2;
-  if (Math.abs(want - v.currentTime) > .03) v.currentTime = next;
+  const want = p * (v.duration - .05);
+  if (Math.abs(want - v.currentTime) > .03) v.currentTime += (want - v.currentTime) * .2;
 }
 function journey() {
-  const H = innerHeight, end = finale.offsetTop - H;
-  const last = clamp((scrollY - end) / H, 0, 1);
-  const through = clamp((scrollY - end) / (finale.offsetHeight), 0, 1);
-  const left = clamp(scrollY / (H * .7), 0, 1);
-  v1.style.opacity = v1.readyState > 1 ? left * (1 - last) : 0;
-  v2.style.opacity = v2.readyState > 1 ? last : 0;
-  $('bye').style.opacity = clamp((through - .5) * 4, 0, 1);
+  const H = innerHeight;
+  eased += (scrollY - eased) * (calm ? 1 : .09);
+  let strongest = 0;
+  for (const s of scenes) {
+    const r = s.el.getBoundingClientRect(), top = r.top + scrollY - eased;
+    const sticky = ['about', 'contact', 'finale'].includes(s.el.id);
+    s.p = clamp(sticky ? -top / (r.height - H) : (H - top) / (H + r.height), 0, 1);
+    s.el.style.setProperty('--p', calm ? .6 : s.p.toFixed(4));
+    const o = calm ? 0 : clamp((.5 - Math.abs(r.top - H / 2) / H) / .3, 0, 1);
+    if (o > strongest) { strongest = o; veil.style.background = s.veil; }
+  }
+  veil.style.opacity = strongest * strongest * (3 - 2 * strongest);
+  const about = scenes[0].el.offsetTop, end = scenes[4];
+  const night = scrollY < about, last = end.el.getBoundingClientRect().top < H / 2;
+  v1.style.opacity = night && v1.readyState > 1 ? clamp(eased / (H * .5), 0, 1) : 0;
+  v2.style.opacity = last && v2.readyState > 1 ? 1 : 0;
+  $('snow').style.opacity = night || last ? 1 : 0;
   if (calm) return;
+  const left = clamp(eased / (H * 1.1), 0, 1);
   hero.style.opacity = 1 - left;
   hero.style.scale = 1 + left * .25;
-  scrub(v1, clamp(scrollY / Math.max(end, 1), 0, 1));
-  scrub(v2, through);
-  gap = 1;
-  for (const s of acts) {
-    const top = s.offsetTop - scrollY, bottom = top + s.offsetHeight;
-    const coming = clamp((top - H * .2) / (H * .65), 0, 1);
-    const going = clamp((H * .8 - bottom) / (H * .65), 0, 1);
-    const seen = (1 - coming) * (1 - going);
-    s.style.opacity = seen;
-    s.style.scale = 1 - coming * .45 + going * .8;
-    s.style.pointerEvents = seen < .3 ? 'none' : '';
-    gap = Math.min(gap, 1 - seen);
-  }
-  gap *= left * (1 - last);
+  scrub(v1, clamp(eased / about, 0, 1));
+  scrub(v2, end.p);
 }
+
 /* Phones only let us seek a video after it has been played once */
 addEventListener('pointerdown', () => [v1, v2].forEach(v => v.play().then(() => v.pause()).catch(() => {})), { once: true });
 
@@ -439,7 +414,6 @@ function tick(t) {
   snow(calm ? 0 : t);
   heroCat(t);
   miniCat();
-  updateFlip();
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
